@@ -3,7 +3,7 @@ import styles from './courses.module.css';
 import inPersonStyles from '../in-person-courses/in-person-courses.module.css';
 import onlineStyles from '../online-courses/online-courses.module.css';
 import { getInPersonDescription, getOnlineDescription } from '../../../utils/courseDescriptions';
-
+import Pagination from '../../../components/common/Pagination';
 const allInPersonCourses = [
   { id: 'ip-1', title: 'حوكمة الموارد البشرية والذكاء الاصطناعي', trainer: 'د. فهد الحوسيني', instructorImg: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', type: 'حضوري', location: 'مسقط', duration: '3 أيام', date: '22 أكتوبر', price: '$450', originalPrice: '$650', isOnline: false },
   { id: 'ip-2', title: 'الإدارة المالية الحديثة والتحول الرقمي', trainer: 'أ. يوسف السالم', instructorImg: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', type: 'حضوري ', location: 'اسطنبول', duration: '5 أيام', date: '5 نوفمبر', price: '$850', originalPrice: '$1200', isOnline: false },
@@ -194,32 +194,41 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
                         </div>
                       </div>
                     </div>
-                    <div className={inPersonStyles.courseContent}>
-                      <span className={onlineStyles.courseTypeOnline} style={{ backgroundColor: '#059669', color: 'white', padding: '4px 8px', borderRadius: '4px', fontSize: '12px', fontWeight: 'bold', alignSelf: 'flex-start', marginBottom: '8px' }}>أونلاين بث مباشر</span>
-                      <h3 className={inPersonStyles.courseTitle}>{course.title}</h3>
-                      <p className={inPersonStyles.courseDescription} style={{ fontSize: '14px', color: 'var(--neutral-550)', fontWeight: 500, marginBottom: 'var(--spacing-lg)', marginTop: 'var(--spacing-md)' }}>
+                    <div className={onlineStyles.cardContent}>
+                      <span className={onlineStyles.courseTypeOnline}>أونلاين بث مباشر</span>
+                      <h3 className={onlineStyles.courseTitle}>{course.title}</h3>
+                      <p className={onlineStyles.courseDescription}>
                         {getOnlineDescription(course.title)}
                       </p>
-                      <p className={inPersonStyles.courseTrainer}>تقديم: {course.trainer}</p>
-                      <div className={inPersonStyles.courseMeta}>
-                        <span style={{ display: 'flex', alignItems: 'center' }}>
-                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={inPersonStyles.iconSmall}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                          {course.duration}
-                        </span>
-                        <span style={{ display: 'flex', alignItems: 'center' }}>
-                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={inPersonStyles.iconSmall}><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
-                          {course.date}
-                        </span>
+
+                      <div className={onlineStyles.trainerInfo}>
+                        <img src={course.instructorImg} alt={course.trainer} className={onlineStyles.trainerImage} />
+                        <span className={onlineStyles.trainerName}>المدرب: {course.trainer}</span>
                       </div>
-                      <div className={inPersonStyles.courseFooter}>
-                        <Link href={`/courses/${course.id}`} className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px', color: '#059669', borderColor: '#059669' }}>التفاصيل</Link>
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                          <div className={inPersonStyles.priceContainer}>
-                            <span className={inPersonStyles.coursePrice}>{course.price}</span>
-                            <span className={inPersonStyles.courseOriginalPrice}>{course.originalPrice}</span>
-                          </div>
-                          <span style={{ fontSize: '12px', color: 'var(--neutral-500)', marginTop: '4px' }}>شامل جميع التكاليف</span>
+
+                      <div className={onlineStyles.metaInfo}>
+                        <div className={onlineStyles.metaItem}>
+                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={onlineStyles.metaIcon}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          {course.duration}
                         </div>
+                        <div className={onlineStyles.metaItem}>
+                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={onlineStyles.metaIcon}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                          </svg>
+                          {course.date}
+                        </div>
+                      </div>
+
+                      <div className={onlineStyles.cardFooter}>
+                        <div className={onlineStyles.priceContainer}>
+                          <span className={onlineStyles.originalPrice}>{course.originalPrice}</span>
+                          <span className={onlineStyles.currentPrice}>{course.price}</span>
+                        </div>
+                        <Link href={`/courses/${course.id}`} className={`btn-secondary ${onlineStyles.detailsBtn}`}>
+                          التفاصيل
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -241,32 +250,41 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
                         <div className={inPersonStyles.coverBadge}>{course.type.replace(' ', ' - ')} - {course.location}</div>
                       </div>
                     </div>
-                    <div className={inPersonStyles.courseContent}>
+                    <div className={inPersonStyles.cardContent}>
                       <span className={inPersonStyles.courseTypeInPerson}>{course.type.replace(' ', ' - ')} - {course.location}</span>
                       <h3 className={inPersonStyles.courseTitle}>{course.title}</h3>
-                      <p className={inPersonStyles.courseDescription} style={{ fontSize: '14px', color: 'var(--neutral-550)', fontWeight: 500, marginBottom: 'var(--spacing-lg)', marginTop: 'var(--spacing-md)' }}>
+                      <p className={inPersonStyles.courseDescription}>
                         {getInPersonDescription(course.title, course.location)}
                       </p>
-                      <p className={inPersonStyles.courseTrainer}>تقديم: {course.trainer}</p>
-                      <div className={inPersonStyles.courseMeta}>
-                        <span style={{ display: 'flex', alignItems: 'center' }}>
-                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={inPersonStyles.iconSmall}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                          {course.duration}
-                        </span>
-                        <span style={{ display: 'flex', alignItems: 'center' }}>
-                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={inPersonStyles.iconSmall}><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
-                          {course.date}
-                        </span>
+
+                      <div className={inPersonStyles.trainerInfo}>
+                        <img src={course.instructorImg} alt={course.trainer} className={inPersonStyles.trainerImage} />
+                        <span className={inPersonStyles.trainerName}>المدرب: {course.trainer}</span>
                       </div>
-                      <div className={inPersonStyles.courseFooter}>
-                        <Link href={`/courses/${course.id}`} className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                          <div className={inPersonStyles.priceContainer}>
-                            <span className={inPersonStyles.coursePrice}>{course.price}</span>
-                            <span className={inPersonStyles.courseOriginalPrice}>{course.originalPrice}</span>
-                          </div>
-                          <span style={{ fontSize: '12px', color: 'var(--neutral-500)', marginTop: '4px' }}>شامل جميع التكاليف</span>
+
+                      <div className={inPersonStyles.metaInfo}>
+                        <div className={inPersonStyles.metaItem}>
+                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={inPersonStyles.metaIcon}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          {course.duration}
                         </div>
+                        <div className={inPersonStyles.metaItem}>
+                          <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={inPersonStyles.metaIcon}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                          </svg>
+                          {course.date}
+                        </div>
+                      </div>
+
+                      <div className={inPersonStyles.cardFooter}>
+                        <div className={inPersonStyles.priceContainer}>
+                          <span className={inPersonStyles.originalPrice}>{course.originalPrice}</span>
+                          <span className={inPersonStyles.currentPrice}>{course.price}</span>
+                        </div>
+                        <Link href={`/courses/${course.id}`} className={`btn-secondary ${inPersonStyles.detailsBtn}`}>
+                          التفاصيل
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -275,19 +293,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
             })}
           </div>
 
-          <div className={onlineStyles.pagination} style={{ marginTop: '40px' }}>
-            <Link href="?page=1" scroll={false} className={`${onlineStyles.pageItem} ${page === 1 ? onlineStyles.active : ''}`}>1</Link>
-            <Link href="?page=2" scroll={false} className={`${onlineStyles.pageItem} ${page === 2 ? onlineStyles.active : ''}`}>2</Link>
-            <Link href="?page=3" scroll={false} className={`${onlineStyles.pageItem} ${page === 3 ? onlineStyles.active : ''}`}>3</Link>
-            <Link href="?page=4" scroll={false} className={`${onlineStyles.pageItem} ${page === 4 ? onlineStyles.active : ''}`}>4</Link>
-            <Link href="?page=5" scroll={false} className={`${onlineStyles.pageItem} ${page === 5 ? onlineStyles.active : ''}`}>5</Link>
-            <Link href="?page=6" scroll={false} className={`${onlineStyles.pageItem} ${page === 6 ? onlineStyles.active : ''}`}>6</Link>
-            <Link href={`?page=${page < 6 ? page + 1 : 6}`} scroll={false} className={onlineStyles.pageArrow}>
-              <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" style={{ width: '20px', height: '20px' }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-              </svg>
-            </Link>
-          </div>
+          <Pagination currentPage={page} totalPages={6} />
         </div>
       </div>
     </div>
