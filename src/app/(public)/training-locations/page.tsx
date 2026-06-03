@@ -2,13 +2,32 @@ import Link from 'next/link';
 import styles from './locations.module.css';
 import inPersonStyles from '../in-person-courses/in-person-courses.module.css';
 import { locationsData } from '../../../utils/locationsData';
+import Pagination from '../../../components/common/Pagination';
 
 export const metadata = {
   title: 'أماكن التدريب السياحي | أكاديمية المسار الدولية',
   description: 'اكتشف أبرز وجهات التدريب السياحي لدينا، حيث نجمع بين التطوير المهني الاحترافي والبرامج السياحية الفاخرة.'
 };
 
-export default function TrainingLocations() {
+export default async function TrainingLocations({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  const resolvedSearchParams = await searchParams;
+  const pageStr = resolvedSearchParams?.page;
+  const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10) || 1;
+  const countryFilter = typeof resolvedSearchParams?.country === 'string' ? resolvedSearchParams.country : 'all';
+
+  // Get unique countries for filter tabs
+  const countries = ['الكل', ...Array.from(new Set(locationsData.map(loc => loc.country)))];
+
+  // Filter locations by country
+  const filteredLocations = countryFilter === 'all' || countryFilter === 'الكل'
+    ? locationsData
+    : locationsData.filter(loc => loc.country === countryFilter);
+
+  // Pagination logic
+  const postsPerPage = 6;
+  const totalPages = Math.ceil(filteredLocations.length / postsPerPage) || 1;
+  const currentLocations = filteredLocations.slice((page - 1) * postsPerPage, page * postsPerPage);
+
   return (
     <>
       <section className={inPersonStyles.hero}>
@@ -38,42 +57,102 @@ export default function TrainingLocations() {
         </div>
       </section>
 
-      <div className={`container ${styles.container}`}>
-        <div className={styles.locationsGrid}>
-          {locationsData.map((location) => (
-            <div key={location.id} className={styles.cityCard}>
-              <div className={styles.cityCover}>
-                <img src={location.image} alt={location.name} className={styles.cityImage} />
-                <div className={styles.cityOverlay}>
-                  <h3 className={styles.cityTitle}>{location.name}</h3>
-                </div>
-              </div>
-              <div className={styles.cityContent}>
-                <p className={styles.cityDesc}>{location.description}</p>
-                <div className={styles.cityFooter}>
-                  <Link href={`/training-locations/${location.id}`} className="btn-secondary" style={{ padding: '6px 20px', fontSize: '14px' }}>
-                    عرض البرامج
+      <div className={`container ${styles.container} ${inPersonStyles.mainContent}`}>
+        {/* Sidebar Filters */}
+          <aside className={inPersonStyles.sidebar}>
+            <div className={inPersonStyles.filterGroup}>
+              <h3>اختر البلد</h3>
+              {countries.map(country => {
+                const isActive = (countryFilter === country) || (countryFilter === 'all' && country === 'الكل');
+                return (
+                  <Link
+                    key={country}
+                    href={`?country=${country}&page=1`}
+                    scroll={false}
+                    className={inPersonStyles.filterLabel}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '16px',
+                      height: '16px',
+                      border: '1px solid',
+                      borderColor: isActive ? 'var(--primary-500)' : 'var(--neutral-300)',
+                      borderRadius: '4px',
+                      marginLeft: '8px',
+                      backgroundColor: isActive ? 'var(--primary-500)' : 'white',
+                      transition: 'all 0.2s'
+                    }}>
+                      {isActive && (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ width: '10px', height: '10px' }}>
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      )}
+                    </span>
+                    <span style={{ fontWeight: isActive ? '600' : 'normal', color: isActive ? 'var(--primary-600)' : 'inherit' }}>
+                      {country}
+                    </span>
                   </Link>
-                </div>
-              </div>
+                );
+              })}
             </div>
-          ))}
+
+            <button className="btn-primary" style={{ width: '100%', marginTop: '20px' }}>تطبيق الفلتر</button>
+          </aside>
+
+          {/* Main Grid */}
+          <div>
+            <div className={inPersonStyles.coursesGrid} style={{ marginTop: 0 }}>
+              {currentLocations.map((location) => (
+                <div key={location.id} className={styles.cityCard}>
+                  <div className={styles.cityCover}>
+                    <img src={location.image} alt={location.name} className={styles.cityImage} />
+                    <div className={styles.cityOverlay}>
+                      <h3 className={styles.cityTitle}>{location.name}</h3>
+                    </div>
+                  </div>
+                  <div className={styles.cityContent}>
+                    <p className={styles.cityDesc}>{location.description}</p>
+                    <div className={styles.cityFooter}>
+                      <Link href={`/training-locations/${location.id}`} className="btn-secondary" style={{ padding: '6px 20px', fontSize: '14px' }}>
+                        عرض البرامج
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {currentLocations.length === 0 && (
+                <div className={styles.emptyState}>
+                  <p>لا توجد مدن مضافة حالياً في هذا البلد.</p>
+                </div>
+              )}
+            </div>
+
+            {filteredLocations.length > 0 && (
+              <div style={{ marginTop: '40px' }}>
+                <Pagination currentPage={page} totalPages={totalPages} />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Contact CTA Banner */}
-        <div className={styles.ctaBanner}>
-          <div className={styles.ctaPattern}></div>
-          <div className={styles.ctaContent}>
-            <h2 className={styles.ctaTitle}>اختر وجهتك التدريبية القادمة معنا!</h2>
-            <p className={styles.ctaDesc}>
-              هل تبحث عن وجهة سياحية محددة للتدريب ولم تجدها في القائمة؟ تواصل معنا وسنقوم بتنسيق برنامج تدريبي خاص لك في وجهتك المفضلة مع أرقى الخدمات.
-            </p>
-            <Link href="/contact-us" className="btn-primary" style={{ padding: '12px 32px', fontSize: '16px' }}>
-              تواصل معنا الآن
-            </Link>
+        <div className={`container ${styles.container}`}>
+          <div className={styles.ctaBanner}>
+            <div className={styles.ctaPattern}></div>
+            <div className={styles.ctaContent}>
+              <h2 className={styles.ctaTitle}>اختر وجهتك التدريبية القادمة معنا!</h2>
+              <p className={styles.ctaDesc}>
+                هل تبحث عن وجهة سياحية محددة للتدريب ولم تجدها في القائمة؟ تواصل معنا وسنقوم بتنسيق برنامج تدريبي خاص لك في وجهتك المفضلة مع أرقى الخدمات.
+              </p>
+              <Link href="/contact-us" className="btn-primary" style={{ padding: '12px 32px', fontSize: '16px' }}>
+                تواصل معنا الآن
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </>
-  );
-}
+      </>
+    );
+  }

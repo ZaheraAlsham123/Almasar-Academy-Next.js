@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import styles from './courses.module.css';
 import inPersonStyles from '../in-person-courses/in-person-courses.module.css';
 import onlineStyles from '../online-courses/online-courses.module.css';
 import { getInPersonDescription, getOnlineDescription } from '../../../utils/courseDescriptions';
-import Pagination from '../../../components/common/Pagination';
+
 const allInPersonCourses = [
   { id: 'ip-1', title: 'حوكمة الموارد البشرية والذكاء الاصطناعي', trainer: 'د. فهد الحوسيني', instructorImg: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', type: 'حضوري', location: 'مسقط', duration: '3 أيام', date: '22 أكتوبر', price: '$450', originalPrice: '$650', isOnline: false },
   { id: 'ip-2', title: 'الإدارة المالية الحديثة والتحول الرقمي', trainer: 'أ. يوسف السالم', instructorImg: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', type: 'حضوري ', location: 'اسطنبول', duration: '5 أيام', date: '5 نوفمبر', price: '$850', originalPrice: '$1200', isOnline: false },
@@ -53,19 +52,23 @@ for (let i = 0; i < 18; i++) {
   combinedCourses.push(allOnlineCourses[i]);
 }
 
+import Pagination from '../../../components/common/Pagination';
+
 export default async function Courses({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const resolvedSearchParams = await searchParams;
   const pageStr = resolvedSearchParams?.page;
-  const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10);
-  const currentCourses = combinedCourses.slice((page - 1) * 6, page * 6);
+  const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10) || 1;
+  const postsPerPage = 6;
+  const totalPages = Math.ceil(combinedCourses.length / postsPerPage);
+  const currentCourses = combinedCourses.slice((page - 1) * postsPerPage, page * postsPerPage);
 
   return (
-    <div className={styles.container}>
+    <div className={inPersonStyles.container}>
       {/* Professional Hero Section */}
-      <section className={inPersonStyles.hero} style={{ backgroundColor: '#F8FAFC' }}>
+      <section className={inPersonStyles.hero}>
         <div className={`container ${inPersonStyles.heroContainer}`}>
           <div className={inPersonStyles.heroContent}>
-            <span className={styles.badge}>نخبة التدريب المهني والاحترافي</span>
+            <span className={inPersonStyles.badge}>نخبة التدريب المهني والاحترافي</span>
             <h1 className={inPersonStyles.title}>
               خبرة متكاملة في <span className={inPersonStyles.highlight}>التدريب بجميع أنواعه</span>
             </h1>
@@ -75,7 +78,8 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
           </div>
           <div className={inPersonStyles.heroVisual}>
             <div className={inPersonStyles.heroImageWrapper}>
-              <div className={inPersonStyles.decorativeShape1} style={{ backgroundColor: 'var(--secondary-200)' }}></div>
+              <div className={inPersonStyles.decorativeShape1}></div>
+              <div className={inPersonStyles.decorativeShape3}></div>
               <div className={inPersonStyles.heroImageContainer}>
                 <img
                   src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop"
@@ -88,64 +92,83 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
         </div>
       </section>
 
-      <div id="courses" className={`container ${styles.mainContent}`} style={{ marginTop: '60px' }}>
-        <aside className={styles.sidebar}>
-          <div className={styles.filterGroup}>
+      {/* Search Bar Section */}
+      <section className={inPersonStyles.searchSection}>
+        <div className="container">
+          <div className={inPersonStyles.searchContainer}>
+            <div className={inPersonStyles.searchWrapper}>
+              <svg className={inPersonStyles.searchIcon} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input 
+                type="text" 
+                className={inPersonStyles.searchInput} 
+                placeholder="ابحث عن دورتك التدريبية (مثال: الإدارة، التسويق...)" 
+              />
+              <button className={inPersonStyles.searchButton}>بحث</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="courses" className={`container ${inPersonStyles.mainContent}`}>
+        <aside className={inPersonStyles.sidebar}>
+          <div className={inPersonStyles.filterGroup}>
             <h3>الموقع</h3>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> اسطنبول، تركيا
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> دبي، الإمارات
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> لندن، بريطانيا
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> باريس، فرنسا
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> صلالة، عمان
             </label>
           </div>
 
-          <div className={styles.filterGroup}>
+          <div className={inPersonStyles.filterGroup}>
             <h3>المجال</h3>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> الإدارة والقيادة
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> التكنولوجيا
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> التسويق
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> الموارد البشرية
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> الإدارة المالية
             </label>
           </div>
 
-          <div className={styles.filterGroup}>
+          <div className={inPersonStyles.filterGroup}>
             <h3>تاريخ البدء</h3>
             <input
               type="date"
-              className={styles.datePicker}
+              className={inPersonStyles.datePicker}
             />
           </div>
 
-          <div className={styles.filterGroup}>
+          <div className={inPersonStyles.filterGroup}>
             <h3>أقصى سعر: $5000</h3>
-            <div className={styles.priceSliderContainer}>
+            <div className={inPersonStyles.priceSliderContainer}>
               <input
                 type="range"
                 min="500"
                 max="5000"
                 step="100"
                 defaultValue={5000}
-                className={styles.priceSlider}
+                className={inPersonStyles.priceSlider}
               />
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--neutral-500)' }}>
                 <span>$500</span>
@@ -154,15 +177,15 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
             </div>
           </div>
 
-          <div className={styles.filterGroup}>
+          <div className={inPersonStyles.filterGroup}>
             <h3>مدة البرنامج</h3>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> أقل من 5 أيام
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> 5 - 7 أيام
             </label>
-            <label className={styles.filterLabel}>
+            <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> أكثر من 7 أيام
             </label>
           </div>
@@ -171,12 +194,11 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
         </aside>
 
         <div>
-          <div className={styles.coursesGrid}>
+          <div className={inPersonStyles.coursesGrid}>
             {currentCourses.map((course) => {
-              // Conditional rendering based on isOnline
               if (course.isOnline) {
                 return (
-                  <div key={course.id} className={inPersonStyles.courseCard}>
+                  <div key={course.id} className={onlineStyles.courseCard}>
                     <div className={onlineStyles.courseCoverOnline}>
                       <div className={onlineStyles.coverPattern}></div>
                       <div className={onlineStyles.coverCircle}></div>
@@ -223,7 +245,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
 
                       <div className={onlineStyles.cardFooter}>
                         <div className={onlineStyles.priceContainer}>
-                          <span className={onlineStyles.originalPrice}>{course.originalPrice}</span>
+                          {course.originalPrice && <span className={onlineStyles.originalPrice}>{course.originalPrice}</span>}
                           <span className={onlineStyles.currentPrice}>{course.price}</span>
                         </div>
                         <Link href={`/courses/${course.id}`} className={`btn-secondary ${onlineStyles.detailsBtn}`}>
@@ -237,9 +259,10 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
                 return (
                   <div key={course.id} className={inPersonStyles.courseCard}>
                     <div className={inPersonStyles.courseCoverInPerson}>
-                      <div className={inPersonStyles.coverPattern}></div>
-                      <div className={inPersonStyles.coverCircle}></div>
-                      <div className={inPersonStyles.coverCircle2}></div>
+                      <div className={inPersonStyles.coverPattern}>
+                        <div className={inPersonStyles.coverCircle} style={{ backgroundColor: 'var(--secondary-900)', opacity: 0.05 }}></div>
+                        <div className={inPersonStyles.coverCircle2} style={{ backgroundColor: 'var(--secondary-900)', opacity: 0.02 }}></div>
+                      </div>
                       <div className={inPersonStyles.coverInstructor}>
                         <img src={course.instructorImg} alt={course.trainer} />
                       </div>
@@ -247,7 +270,9 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
                         <img src="/logo.png" alt="MITA Logo" className={inPersonStyles.coverLogo} />
                         <h4 className={inPersonStyles.coverTitle}>{course.title}</h4>
                         <p className={inPersonStyles.coverSubtitle}>مع {course.trainer}</p>
-                        <div className={inPersonStyles.coverBadge}>{course.type.replace(' ', ' - ')} - {course.location}</div>
+                        <div className={inPersonStyles.coverBadge}>
+                          {course.type.replace(' ', ' - ')} - {course.location}
+                        </div>
                       </div>
                     </div>
                     <div className={inPersonStyles.cardContent}>
@@ -279,7 +304,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
 
                       <div className={inPersonStyles.cardFooter}>
                         <div className={inPersonStyles.priceContainer}>
-                          <span className={inPersonStyles.originalPrice}>{course.originalPrice}</span>
+                          {course.originalPrice && <span className={inPersonStyles.originalPrice}>{course.originalPrice}</span>}
                           <span className={inPersonStyles.currentPrice}>{course.price}</span>
                         </div>
                         <Link href={`/courses/${course.id}`} className={`btn-secondary ${inPersonStyles.detailsBtn}`}>
@@ -293,7 +318,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
             })}
           </div>
 
-          <Pagination currentPage={page} totalPages={6} />
+          <Pagination currentPage={page} totalPages={totalPages} />
         </div>
       </div>
     </div>

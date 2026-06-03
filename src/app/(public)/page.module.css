@@ -609,7 +609,7 @@
 }
 
 .coverLogo {
-  height: 35px;
+  height: 50px;
   position: absolute;
   top: 0;
   right: 0;
@@ -699,15 +699,16 @@
 
 .courseType {
   display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--primary-500);
+  color: white;
+  background-color: #059669;
   padding: 4px 12px;
   border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
   margin-bottom: var(--spacing-sm);
   align-self: flex-start;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
 }
 
 .courseTypeInPerson {
@@ -725,8 +726,11 @@
 }
 
 .courseTitle {
-  font-size: var(--text-h3);
-  margin-bottom: var(--spacing-xs);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
 }
 
 .courseTrainer {
@@ -736,11 +740,11 @@
 }
 
 .courseDescription {
-  font-size: 14px;
-  color: var(--neutral-550);
-  font-weight: 500;
-  margin-bottom: var(--spacing-lg);
-  margin-top: var(--spacing-md);
+  font-size: 13px;
+  color: var(--neutral-500);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
 }
 
 .courseMeta {
@@ -760,23 +764,23 @@
   padding-top: var(--spacing-md);
 }
 
-.coursePrice {
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--secondary-900);
-}
+
 
 .priceContainer {
   display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
+  flex-direction: column;
 }
 
 .courseOriginalPrice {
-  font-size: 18px;
-  color: var(--neutral-400);
+  font-size: 14px;
+  color: var(--neutral-500);
   text-decoration: line-through;
-  font-weight: 500;
+}
+
+.coursePrice {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-600);
 }
 
 /* Why MITA Academy Section */

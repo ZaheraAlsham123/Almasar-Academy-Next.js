@@ -201,7 +201,7 @@ export default function Home() {
               <div className={styles.courseContent}>
                 <span className={styles.courseType}>أونلاين بث مباشر</span>
                 <h3 className={styles.courseTitle}>تحليل البيانات المتقدم باستخدام Power BI</h3>
-                <p className={styles.courseDescription} style={{ fontSize: '14px', color: 'var(--neutral-600)', fontWeight: 600, marginBottom: 'var(--spacing-lg)', marginTop: 'var(--spacing-md)' }}>
+                <p className={styles.courseDescription}>
                   {getOnlineDescription('تحليل البيانات المتقدم باستخدام Power BI')}
                 </p>
                 <p className={styles.courseTrainer}>تقديم: د. عبد المنعم عبد الوهاب</p>
@@ -240,6 +240,7 @@ export default function Home() {
                 </div>
                 <div className={styles.coverContent}>
                   <img src="/logo.png" alt="MITA Logo" className={styles.coverLogo} />
+
                   <h4 className={styles.coverTitle}>حوكمة الموارد البشرية والذكاء الاصطناعي</h4>
                   <p className={styles.coverSubtitle}>مع د. فايزة الحوسيني</p>
                   <div className={styles.coverBadge}>
@@ -249,7 +250,9 @@ export default function Home() {
               </div>
               <div className={styles.courseContent}>
                 <span className={styles.courseTypeInPerson}>حضوري - مسقط</span>
-                <p className={styles.courseDescription} style={{ fontSize: '14px', color: 'var(--neutral-600)', fontWeight: 600, marginBottom: 'var(--spacing-lg)', marginTop: 'var(--spacing-md)' }}>
+                <h3 className={styles.courseTitle}>حوكمة الموارد البشرية والذكاء الاصطناعي</h3>
+
+                <p className={styles.courseDescription}>
                   {getInPersonDescription('حوكمة الموارد البشرية والذكاء الاصطناعي', 'مسقط')}
                 </p>
                 <p className={styles.courseTrainer}>تقديم: د. فايزة الحوسيني</p>
@@ -266,7 +269,6 @@ export default function Home() {
                 <div className={styles.courseFooter}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <div className={styles.priceContainer}>
-                      <span className={styles.courseOriginalPrice}>$650</span>
                       <span className={styles.coursePrice}>$450</span>
                     </div>
                     <span style={{ fontSize: '12px', color: 'var(--neutral-500)', marginTop: '4px' }}>شامل جميع التكاليف</span>
@@ -298,7 +300,7 @@ export default function Home() {
               <div className={styles.courseContent}>
                 <span className={styles.courseTypeInPerson}>حضوري - اسطنبول</span>
                 <h3 className={styles.courseTitle}>الإدارة المالية الحديثة والتحول الرقمي</h3>
-                <p className={styles.courseDescription} style={{ fontSize: '14px', color: 'var(--neutral-600)', fontWeight: 600, marginBottom: 'var(--spacing-lg)', marginTop: 'var(--spacing-md)' }}>
+                <p className={styles.courseDescription}>
                   {getInPersonDescription('الإدارة المالية الحديثة والتحول الرقمي', 'اسطنبول')}
                 </p>
                 <p className={styles.courseTrainer}>تقديم: أ. يوسف السالم</p>

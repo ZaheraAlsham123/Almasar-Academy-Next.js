@@ -164,26 +164,30 @@
 
 .courseType {
   display: inline-block;
+  color: white;
+  background-color: #059669;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
   font-size: 12px;
   font-weight: 700;
-  color: var(--primary-700);
-  background-color: var(--primary-50);
-  padding: 4px 8px;
-  border-radius: 4px;
   margin-bottom: var(--spacing-sm);
   align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
 }
 
 .courseTypeInPerson {
   display: inline-block;
   font-size: 12px;
   font-weight: 700;
-  color: var(--secondary-700);
-  background-color: var(--secondary-50);
-  padding: 4px 8px;
-  border-radius: 4px;
+  color: var(--secondary-900);
+  background-color: #FEF3C7;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
   margin-bottom: var(--spacing-sm);
   align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
 }
 
 .courseTitle {
@@ -214,23 +218,21 @@
   padding-top: var(--spacing-md);
 }
 
-.coursePrice {
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--secondary-900);
-}
-
 .priceContainer {
   display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
+  flex-direction: column;
 }
 
 .courseOriginalPrice {
-  font-size: 16px;
-  color: var(--neutral-400);
+  font-size: 14px;
+  color: var(--neutral-500);
   text-decoration: line-through;
-  font-weight: 500;
+}
+
+.coursePrice {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-600);
 }
 
 .badge {

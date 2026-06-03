@@ -194,7 +194,7 @@ export default async function InPersonCourses({ searchParams }: { searchParams: 
 
                   <div className={styles.cardFooter}>
                     <div className={styles.priceContainer}>
-                      <span className={styles.originalPrice}>{course.originalPrice}</span>
+                      {course.originalPrice && <span className={styles.originalPrice}>{course.originalPrice}</span>}
                       <span className={styles.currentPrice}>{course.price}</span>
                     </div>
                     <Link href={`/courses/${course.id}`} className={`btn-secondary ${styles.detailsBtn}`}>

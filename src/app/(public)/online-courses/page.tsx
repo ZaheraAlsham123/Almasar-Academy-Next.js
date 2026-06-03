@@ -4,10 +4,10 @@ import Pagination from '../../../components/common/Pagination';
 import { getOnlineDescription } from '../../../utils/courseDescriptions';
 
 const allOnlineCourses = [
-  { id: 1, title: 'تحليل البيانات المتقدم باستخدام Power BI', trainer: 'د. عبد المنعم عبد الوهاب', instructorImg: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '20 ساعة', date: '15 أكتوبر', price: '$199', originalPrice: '$299' },
+  { id: 1, title: 'تحليل البيانات المتقدم باستخدام Power BI', trainer: 'د. عبد المنعم عبد الوهاب', instructorImg: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '20 ساعة', date: '15 أكتوبر', price: '$199' },
   { id: 2, title: 'القيادة الاستراتيجية في العصر الرقمي', trainer: 'أ. يوسف السالم', instructorImg: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '15 ساعة', date: '22 أكتوبر', price: '$150', originalPrice: '$250' },
   { id: 3, title: 'الذكاء الاصطناعي للمدراء التنفيذيين', trainer: 'م. طارق العبدالله', instructorImg: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '25 ساعة', date: '1 نوفمبر', price: '$220', originalPrice: '$350' },
-  { id: 4, title: 'إدارة المشاريع الرشيقة (Agile)', trainer: 'د. سامر المنصور', instructorImg: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '30 ساعة', date: '5 نوفمبر', price: '$299', originalPrice: '$450' },
+  { id: 4, title: 'إدارة المشاريع الرشيقة (Agile)', trainer: 'د. سامر المنصور', instructorImg: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '30 ساعة', date: '5 نوفمبر', price: '$299' },
   { id: 5, title: 'التسويق الرقمي المتقدم', trainer: 'أ. خالد الجابر', instructorImg: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '18 ساعة', date: '10 نوفمبر', price: '$180', originalPrice: '$280' },
   { id: 6, title: 'الأمن السيبراني السحابي', trainer: 'د. ناصر الدوسري', instructorImg: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80', duration: '40 ساعة', date: '15 نوفمبر', price: '$350', originalPrice: '$500' },
   { id: 7, title: 'تصميم تجربة المستخدم (UX/UI)', trainer: 'أ. ماجد العتيبي', instructorImg: 'https://images.unsplash.com/photo-1718209881014-83732ea8376d?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', duration: '20 ساعة', date: '22 نوفمبر', price: '$210', originalPrice: '$320' },
@@ -194,7 +194,7 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
 
                   <div className={styles.cardFooter}>
                     <div className={styles.priceContainer}>
-                      <span className={styles.originalPrice}>{course.originalPrice}</span>
+                      {course.originalPrice && <span className={styles.originalPrice}>{course.originalPrice}</span>}
                       <span className={styles.currentPrice}>{course.price}</span>
                     </div>
                     <Link href={`/courses/${course.id}`} className={`btn-secondary ${styles.detailsBtn}`}>

@@ -2,38 +2,27 @@
   padding-bottom: var(--spacing-4xl);
 }
 
-
-
-/* Locations Grid reused from page.module.css or defined here if needed */
-.locationsGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-xl);
-  margin-top: var(--spacing-3xl);
-  margin-bottom: var(--spacing-3xl);
-}
-
-@media (min-width: 768px) {
-  .locationsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .locationsGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-4xl);
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--neutral-300);
+  color: var(--neutral-500);
+  font-size: 16px;
 }
 
 .cityCard {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--neutral-200);
+  border: 1px solid var(--neutral-300);
   overflow: hidden;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+
 }
 
 .cityCard:hover {
@@ -54,9 +43,7 @@
   transition: transform var(--transition-normal);
 }
 
-.cityCard:hover .cityImage {
-  transform: scale(1.05);
-}
+
 
 .cityOverlay {
   position: absolute;
