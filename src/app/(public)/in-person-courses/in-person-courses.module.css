@@ -368,18 +368,18 @@
   position: relative;
   z-index: 3;
   width: 60%;
+  height: 100%;
   margin-right: 0;
   text-align: right;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: var(--spacing-md) var(--spacing-lg);
-  padding-left: 10px;
+  padding: 15px;
 }
 
 .coverLogo {
-  height: 30px;
-  margin-bottom: var(--spacing-sm);
+  height: 50px;
+  margin-bottom: 8px;
   object-fit: contain;
 }
 
@@ -388,26 +388,25 @@
   font-weight: 800;
   line-height: 1.4;
   margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+  margin-left: 8px;
   color: var(--secondary-900);
 }
 
 .coverSubtitle {
   font-size: 13px;
   opacity: 0.8;
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: auto;
 }
 
 .coverBadge {
-  position: absolute;
-  top: 135px;
-  right: 8px;
   background-color: #fffcf0dc;
   padding: 4px 12px;
   border-radius: var(--radius-full);
   font-size: 11px;
   font-weight: 700;
   color: var(--secondary-900);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   backdrop-filter: blur(4px);
@@ -546,6 +545,7 @@
   color: var(--neutral-600);
   cursor: pointer;
   transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
 .pageItem:hover {
@@ -567,6 +567,7 @@
   color: var(--secondary-900);
   cursor: pointer;
   transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
 .pageArrow:hover {

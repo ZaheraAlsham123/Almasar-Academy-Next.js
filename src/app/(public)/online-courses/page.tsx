@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import styles from './online-courses.module.css';
+import Pagination from '../../../components/common/Pagination';
 import { getOnlineDescription } from '../../../utils/courseDescriptions';
 
 const allOnlineCourses = [
@@ -26,8 +27,10 @@ const allOnlineCourses = [
 export default async function OnlineCourses({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const resolvedSearchParams = await searchParams;
   const pageStr = resolvedSearchParams?.page;
-  const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10);
-  const currentCourses = allOnlineCourses.slice((page - 1) * 6, page * 6);
+  const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10) || 1;
+  const postsPerPage = 6;
+  const totalPages = Math.ceil(allOnlineCourses.length / postsPerPage);
+  const currentCourses = allOnlineCourses.slice((page - 1) * postsPerPage, page * postsPerPage);
 
   return (
     <div className={styles.container}>
@@ -203,15 +206,7 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
             ))}
           </div>
 
-          <div className={styles.pagination}>
-            <Link href="?page=1" scroll={false} className={`${styles.pageItem} ${page === 1 ? styles.active : ''}`}>1</Link>
-            <Link href="?page=2" scroll={false} className={`${styles.pageItem} ${page === 2 ? styles.active : ''}`}>2</Link>
-            <Link href={`?page=${page < 2 ? page + 1 : 2}`} scroll={false} className={styles.pageArrow}>
-              <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" style={{ width: '20px', height: '20px' }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-              </svg>
-            </Link>
-          </div>
+          <Pagination currentPage={page} totalPages={totalPages} />
         </div>
       </div>
     </div>

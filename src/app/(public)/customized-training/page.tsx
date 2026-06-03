@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import styles from './customized-training.module.css';
 import { allInPersonCourses } from '../../../utils/coursesData';
+import Pagination from '../../../components/common/Pagination';
 
 // --- Dummy Data ---
 const customizedCourses = Array.from({ length: 12 }, (_, i) => ({
@@ -49,7 +50,9 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
   const resolvedSearchParams = await searchParams;
   const pageStr = resolvedSearchParams?.page;
   const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10) || 1;
-  const currentCourses = customizedCourses.slice((page - 1) * 6, page * 6);
+  const postsPerPage = 6;
+  const totalPages = Math.ceil(customizedCourses.length / postsPerPage);
+  const currentCourses = customizedCourses.slice((page - 1) * postsPerPage, page * postsPerPage);
 
   return (
     <div className={styles.container}>
@@ -57,7 +60,7 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
       <section className={styles.hero}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <span className={styles.badge}>صمم تدريبك الخاص</span>
+            <span className={styles.badge}>تخصيص التدريب حسب رغبتكم</span>
             <h1 className={styles.title}>
               برامج تدريبية <span className={styles.highlight}>مخصصة</span> بالكامل لاحتياجات شركتك          </h1>
             <p className={styles.subtitle}>
@@ -193,16 +196,7 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
             ))}
           </div>
 
-          {/* Pagination */}
-          <div className={styles.pagination}>
-            <Link href="?page=1" scroll={false} className={`${styles.pageItem} ${page === 1 ? styles.active : ''}`}>1</Link>
-            <Link href="?page=2" scroll={false} className={`${styles.pageItem} ${page === 2 ? styles.active : ''}`}>2</Link>
-            <Link href={`?page=${page < 2 ? page + 1 : 2}`} scroll={false} className={styles.pageArrow}>
-              <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" style={{ width: '20px', height: '20px' }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-              </svg>
-            </Link>
-          </div>
+          <Pagination currentPage={page} totalPages={totalPages} />
         </div>
       </div>
     </div>

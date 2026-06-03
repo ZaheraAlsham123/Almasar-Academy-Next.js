@@ -2,7 +2,7 @@
   background-color: #F8FAFC;
   min-height: 100vh;
   padding-bottom: var(--spacing-3xl);
-  font-family: var(--font-primary);
+  font-family: inherit;
 }
 
 /* Hero Section */

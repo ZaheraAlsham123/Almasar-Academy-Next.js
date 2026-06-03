@@ -83,6 +83,10 @@ body {
   overflow-x: clip;
 }
 
+input, button, textarea, select {
+  font-family: inherit;
+}
+
 body {
   font-family: var(--font-tajawal), 'Tajawal', sans-serif;
   background-color: var(--background);

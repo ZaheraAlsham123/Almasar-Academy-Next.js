@@ -304,19 +304,17 @@
   background: var(--surface);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--neutral-300);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
   display: flex;
   flex-direction: column;
   height: 100%;
-  transform-style: preserve-3d;
 }
 
 .courseCard:hover {
-
-  box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.1), -10px -10px 20px rgba(255, 255, 255, 0.8);
-
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .cardCover {
@@ -330,11 +328,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.courseCard:hover .coverImage {
-  transform: scale(1.1);
+  transition: transform var(--transition-normal);
 }
 
 .locationBadge {
@@ -490,6 +484,7 @@
   color: var(--neutral-600);
   cursor: pointer;
   transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
 .pageItem:hover {
@@ -511,6 +506,7 @@
   color: var(--secondary-900);
   cursor: pointer;
   transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
 .pageArrow:hover {

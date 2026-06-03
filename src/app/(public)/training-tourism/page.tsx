@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import styles from './training-tourism.module.css';
 import { tourismCourses } from '../../../utils/tourismCoursesData';
+import Pagination from '../../../components/common/Pagination';
 
 function TrainingTourismContent() {
   const [priceFilter, setPriceFilter] = useState(5000);
@@ -13,7 +14,9 @@ function TrainingTourismContent() {
   const searchParams = useSearchParams();
   const pageStr = searchParams.get('page');
   const page = parseInt(pageStr || '1', 10) || 1;
-  const currentCourses = tourismCourses.slice((page - 1) * 6, page * 6);
+  const postsPerPage = 6;
+  const totalPages = Math.ceil(tourismCourses.length / postsPerPage);
+  const currentCourses = tourismCourses.slice((page - 1) * postsPerPage, page * postsPerPage);
 
   return (
     <div className={styles.container}>
@@ -225,16 +228,7 @@ function TrainingTourismContent() {
             ))}
           </div>
 
-          {/* Pagination */}
-          <div className={styles.pagination}>
-            <Link href="?page=1" scroll={false} className={`${styles.pageItem} ${page === 1 ? styles.active : ''}`}>1</Link>
-            <Link href="?page=2" scroll={false} className={`${styles.pageItem} ${page === 2 ? styles.active : ''}`}>2</Link>
-            <Link href={`?page=${page < 2 ? page + 1 : 2}`} scroll={false} className={styles.pageArrow}>
-              <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" style={{ width: '20px', height: '20px' }}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-              </svg>
-            </Link>
-          </div>
+          <Pagination currentPage={page} totalPages={totalPages} />
         </div>
       </div>
     </div>
