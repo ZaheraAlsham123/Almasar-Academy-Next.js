@@ -1,0 +1,114 @@
+.container {
+  background-color: var(--background);
+  padding: var(--spacing-3xl) 0;
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-3xl);
+}
+
+@media (min-width: 1024px) {
+  .contentWrapper {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.title {
+  font-size: var(--text-h1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.highlight {
+  color: var(--primary-500);
+}
+
+.subtitle {
+  color: var(--neutral-500);
+  font-size: var(--text-body1);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.icon {
+  font-size: 32px;
+  background-color: var(--primary-50);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactItem strong {
+  display: block;
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-xs);
+}
+
+.contactItem p {
+  color: var(--neutral-500);
+  margin: 0;
+}
+
+.formSection {
+  background-color: var(--surface);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--neutral-300);
+}
+
+.formTitle {
+  margin-bottom: var(--spacing-xl);
+  color: var(--secondary-900);
+}
+
+.formGroup {
+  margin-bottom: var(--spacing-lg);
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--text-body2);
+  color: var(--secondary-700);
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--text-body1);
+  color: var(--secondary-900);
+  transition: border-color var(--transition-fast);
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}

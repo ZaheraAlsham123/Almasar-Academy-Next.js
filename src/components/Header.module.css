@@ -1,0 +1,82 @@
+.header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--neutral-300);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+}
+
+.logoImage {
+  object-fit: contain;
+  height: auto;
+}
+
+.nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav {
+    display: block;
+  }
+}
+
+.navList {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-xl);
+}
+
+.navLink {
+  color: var(--secondary-700);
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--primary-500);
+}
+
+.navLink:active {
+  color: var(--primary-500) !important;
+  text-underline-offset: 10px;
+}
+
+
+.authButtons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.loginLink {
+  color: var(--secondary-700);
+  font-weight: 700;
+  font-size: 16px;
+  transition: color 0.2s ease;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .loginLink {
+    display: block;
+  }
+}
+
+.loginLink:hover {
+  color: var(--primary-500);
+}

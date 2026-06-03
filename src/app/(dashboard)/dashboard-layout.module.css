@@ -1,0 +1,120 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--background);
+}
+
+.sidebar {
+  width: 280px;
+  background-color: var(--surface);
+  border-left: 1px solid var(--neutral-300);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    display: none; /* In a real app, this would be a toggleable drawer */
+  }
+}
+
+.sidebarHeader {
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--secondary-900);
+}
+
+.highlight {
+  color: var(--primary-500);
+}
+
+.nav {
+  padding: var(--spacing-md) 0;
+  flex: 1;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.navLink {
+  display: block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  color: var(--secondary-700);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.navLink:hover {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  border-right: 4px solid var(--primary-500);
+}
+
+.logout {
+  margin-top: auto;
+  border-top: 1px solid var(--neutral-300);
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.topbar {
+  background-color: var(--surface);
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--spacing-xl);
+  border-bottom: 1px solid var(--neutral-300);
+  box-shadow: var(--shadow-sm);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  background-color: var(--primary-100);
+  color: var(--primary-700);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.userName {
+  display: block;
+  font-weight: 700;
+  color: var(--secondary-900);
+}
+
+.userRole {
+  display: block;
+  font-size: var(--text-body2);
+  color: var(--neutral-500);
+}
+
+.contentArea {
+  padding: var(--spacing-2xl);
+  flex: 1;
+}

@@ -1,0 +1,129 @@
+.authContainer {
+  width: 100%;
+  max-width: 550px;
+}
+
+.card {
+  background-color: var(--surface);
+  padding: var(--spacing-3xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--neutral-300);
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.backButton {
+  position: absolute;
+  top: var(--spacing-xl);
+  left: var(--spacing-xl);
+  color: var(--primary-500);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+}
+
+.backText {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.backButton:hover {
+  color: var(--primary-700);
+  transform: translateX(-4px);
+}
+
+.logoLink {
+  display: inline-block;
+  margin-bottom: var(--spacing-lg);
+}
+
+.logoImage {
+  object-fit: contain;
+}
+
+.header h2 {
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-h3);
+}
+
+.header p {
+  color: var(--neutral-500);
+  font-size: var(--text-body2);
+}
+
+.formGroup {
+  margin-bottom: var(--spacing-lg);
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-body2);
+  color: var(--secondary-700);
+  font-weight: 600;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--text-body1);
+  transition: border-color var(--transition-fast);
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+.forgotPassword {
+  text-align: left;
+  margin-bottom: var(--spacing-xl);
+}
+
+.forgotPassword a {
+  font-size: 14px;
+  color: var(--primary-500);
+  font-weight: 500;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 18px;
+}
+
+.toggleText {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  font-size: 14px;
+  color: var(--neutral-500);
+}
+
+.toggleBtn {
+  background: none;
+  border: none;
+  color: var(--primary-500);
+  font-weight: 700;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 4px;
+}
+
+.toggleBtn:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,246 @@
+.container {
+  background-color: var(--background);
+  padding-bottom: var(--spacing-3xl);
+}
+
+.pageHeader {
+  padding: var(--spacing-3xl) 0;
+  text-align: center;
+}
+
+.title {
+  font-size: var(--text-h1);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-sm);
+}
+
+.highlight {
+  color: var(--primary-500);
+}
+
+.subtitle {
+  color: var(--neutral-500);
+  font-size: var(--text-body1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+}
+
+@media (min-width: 1024px) {
+  .mainContent {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+.sidebar {
+  background-color: var(--surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.filterGroup {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.filterGroup:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.filterGroup h3 {
+  font-size: 16px;
+  color: var(--secondary-700);
+  margin-bottom: var(--spacing-md);
+}
+
+.filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.filterLabel:hover {
+  color: var(--primary-600);
+}
+
+/* Advanced Filters */
+.datePicker {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--secondary-700);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.datePicker:focus {
+  border-color: var(--primary-500);
+}
+
+.priceSliderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.priceSlider {
+  width: 100%;
+  accent-color: var(--primary-500);
+}
+
+.priceValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-600);
+  text-align: left;
+}
+
+.coursesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+  .coursesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .coursesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.courseCard {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-300);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.courseImagePlaceholder {
+  height: 200px;
+  background-color: var(--secondary-50);
+  width: 100%;
+}
+
+.courseContent {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.courseType {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-700);
+  background-color: var(--primary-50);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: var(--spacing-sm);
+  align-self: flex-start;
+}
+
+.courseTypeInPerson {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary-700);
+  background-color: var(--secondary-50);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: var(--spacing-sm);
+  align-self: flex-start;
+}
+
+.courseTitle {
+  font-size: var(--text-h3);
+  margin-bottom: var(--spacing-xs);
+}
+
+.courseTrainer {
+  font-size: var(--text-body2);
+  color: var(--neutral-500);
+  margin-bottom: var(--spacing-md);
+}
+
+.courseMeta {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: var(--text-body2);
+  color: var(--neutral-500);
+  margin-bottom: var(--spacing-lg);
+  margin-top: auto;
+}
+
+.courseFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--neutral-300);
+  padding-top: var(--spacing-md);
+}
+
+.coursePrice {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--secondary-900);
+}
+
+.priceContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.courseOriginalPrice {
+  font-size: 16px;
+  color: var(--neutral-400);
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--accent-50);
+  color: var(--accent-700);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid rgba(198, 156, 56, 0.3);
+}

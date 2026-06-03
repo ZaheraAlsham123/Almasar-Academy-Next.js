@@ -1,0 +1,86 @@
+.container {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--background);
+}
+
+.content {
+  max-width: 800px;
+}
+
+.title {
+  margin-bottom: var(--spacing-2xl);
+  text-align: center;
+}
+
+.highlight {
+  color: var(--primary-500);
+}
+
+.section {
+  margin-bottom: var(--spacing-3xl);
+  background-color: var(--surface);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.section h2 {
+  margin-bottom: var(--spacing-md);
+  color: var(--secondary-700);
+}
+
+.section p {
+  color: var(--neutral-500);
+  line-height: 1.8;
+  font-size: var(--text-body1);
+  margin-bottom: var(--spacing-lg);
+}
+
+.accreditationsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+/* Stats Bar under reviews */
+.statsBar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .accreditationsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.accreditationCard {
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  text-align: center;
+  transition: transform var(--transition-fast);
+}
+
+.accreditationCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-500);
+}
+
+.icon {
+  font-size: 48px;
+  margin-bottom: var(--spacing-md);
+}
+
+.accreditationCard h3 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--secondary-900);
+}
