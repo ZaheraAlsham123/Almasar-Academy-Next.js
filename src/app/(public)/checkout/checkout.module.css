@@ -5,7 +5,7 @@
 }
 
 .checkoutWrapper {
-  max-width: 1000px;
+  max-width: 1200px;
 }
 
 .header {
@@ -16,10 +16,12 @@
 .header h1 {
   color: var(--secondary-900);
   margin-bottom: var(--spacing-sm);
+  font-size: var(--text-h1);
 }
 
 .header p {
   color: var(--neutral-500);
+  font-size: var(--text-body1);
 }
 
 .grid {
@@ -30,9 +32,15 @@
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 2fr 1fr;
     align-items: start;
   }
+}
+
+.paymentSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
 }
 
 .card {
@@ -43,25 +51,52 @@
   border: 1px solid var(--neutral-300);
 }
 
-.card h2 {
-  font-size: var(--text-h3);
-  color: var(--secondary-900);
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: var(--spacing-xl);
-  border-bottom: 1px solid var(--neutral-300);
+  border-bottom: 1px solid var(--neutral-200);
   padding-bottom: var(--spacing-sm);
+}
+
+.cardHeader h2 {
+  font-size: var(--text-h3);
+  color: var(--primary-600);
+  margin: 0;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  color: var(--error-600, #dc2626);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: var(--text-body2);
+  text-decoration: underline;
+  padding: 0;
+}
+
+.removeBtn:hover {
+  color: var(--error-700, #b91c1c);
 }
 
 .formGroup {
   margin-bottom: var(--spacing-lg);
+  flex: 1;
 }
 
 .row {
   display: flex;
-  gap: var(--spacing-md);
+  flex-direction: column;
+  gap: 0;
 }
 
-.row .formGroup {
-  flex: 1;
+@media (min-width: 640px) {
+  .row {
+    flex-direction: row;
+    gap: var(--spacing-lg);
+  }
 }
 
 .formGroup label {
@@ -74,33 +109,67 @@
 
 .formGroup input {
   width: 100%;
-  padding: var(--spacing-md);
+  padding: 12px 16px;
   border: 1px solid var(--neutral-300);
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: var(--text-body1);
-  transition: border-color var(--transition-fast);
+  transition: all var(--transition-fast);
+  background-color: var(--neutral-50);
 }
 
 .formGroup input:focus {
   outline: none;
   border-color: var(--primary-500);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 4px var(--primary-50);
 }
 
-.secureNote {
+.addParticipantBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 14px;
+  background-color: transparent;
+  color: var(--primary-600);
+  border: 2px dashed var(--primary-300);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-body1);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.addParticipantBtn:hover {
   background-color: var(--primary-50);
-  color: var(--primary-700);
-  padding: var(--spacing-sm);
-  border-radius: var(--radius-md);
-  font-size: var(--text-body2);
-  text-align: center;
-  margin-top: var(--spacing-lg);
+  border-color: var(--primary-400);
+}
+
+.addParticipantBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Order Summary */
+.summarySection {
+  position: sticky;
+  top: 100px;
+}
+
+.summarySection .card h2 {
+  font-size: var(--text-h3);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--neutral-300);
+  padding-bottom: var(--spacing-sm);
 }
 
 .orderItem {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   margin-bottom: var(--spacing-lg);
 }
 
@@ -108,22 +177,31 @@
   font-size: var(--text-body1);
   margin-bottom: var(--spacing-xs);
   color: var(--secondary-900);
+  line-height: 1.5;
 }
 
 .orderItem p {
   font-size: var(--text-body2);
   color: var(--neutral-500);
+  margin: 0;
 }
 
 .price {
   font-weight: 700;
   color: var(--secondary-900);
+  font-size: var(--text-h4);
+  white-space: nowrap;
+  margin-right: var(--spacing-md);
 }
 
 .divider {
   height: 1px;
-  background-color: var(--neutral-300);
+  background-color: var(--neutral-200);
   margin: var(--spacing-lg) 0;
+}
+
+.totals {
+  margin-bottom: var(--spacing-xl);
 }
 
 .totalRow {
@@ -131,34 +209,93 @@
   justify-content: space-between;
   margin-bottom: var(--spacing-sm);
   color: var(--secondary-700);
+  font-size: var(--text-body1);
 }
 
 .finalTotal {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
-  color: var(--primary-500);
+  color: var(--primary-600);
   margin-top: var(--spacing-md);
   padding-top: var(--spacing-md);
-  border-top: 1px dashed var(--neutral-300);
+  border-top: 2px dashed var(--neutral-200);
+}
+
+.checkboxGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.checkboxGroup input[type="checkbox"] {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-500);
+}
+
+.checkboxGroup label {
+  font-size: var(--text-body2);
+  color: var(--secondary-700);
+  cursor: pointer;
+  line-height: 1.5;
 }
 
 .payBtn {
   width: 100%;
   text-align: center;
   display: block;
-  padding: var(--spacing-md);
+  padding: 16px;
   font-size: 18px;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  transition: all var(--transition-fast);
+}
+
+.payBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+}
+
+.disabledBtn {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.disabledBtn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.privacyNote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
   margin-top: var(--spacing-xl);
+  padding: var(--spacing-md);
+  background-color: var(--neutral-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neutral-200);
 }
 
-.termsNote {
-  text-align: center;
-  font-size: 12px;
-  color: var(--neutral-500);
-  margin-top: var(--spacing-md);
-}
-
-.termsNote a {
+.privacyNote svg {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
   color: var(--primary-500);
+}
+
+.privacyNote p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--neutral-600);
+  margin: 0;
+}
+
+.privacyNote a {
+  color: var(--primary-600);
   text-decoration: underline;
+  font-weight: 600;
 }

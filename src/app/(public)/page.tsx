@@ -13,9 +13,9 @@ export default function Home() {
           <div className={styles.heroContent}>
             <span className={styles.badge}>معتمد من وزارة التعليم العالي والبحث العلمي</span>
             <h1 className={styles.title}>
-              استثمر في مستقبلك مع <span className={styles.highlight}>أكاديمية المسار الدولية للتدريب الاحترفي</span>
+              استثمر في مستقبلك مع <span className={styles.highlight}>أكاديمية المسار الدولية للتدريب الاحترافي</span>
             </h1>
-            <p className={styles.subtitle}>أكاديمية دولية للتدريب الاحترفي تجمع بين التدريب العملي, بالاضافة إلى جولات سياحية في اجمل المدن وبرامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.
+            <p className={styles.subtitle}>أكاديمية دولية للتدريب الاحترافي تجمع بين التدريب العملي, بالاضافة إلى جولات سياحية في اجمل المدن وبرامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.
             </p>
             <div className={styles.heroActions}>
               <Link href="/courses" className="btn-primary">
@@ -223,7 +223,7 @@ export default function Home() {
                     </div>
                     <span style={{ fontSize: '12px', color: 'var(--neutral-500)', marginTop: '4px' }}>شامل جميع التكاليف</span>
                   </div>
-                  <Link href="/courses/power-bi" className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
+                  <Link href="/online-courses/1" className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
                 </div>
               </div>
             </div>
@@ -273,7 +273,7 @@ export default function Home() {
                     </div>
                     <span style={{ fontSize: '12px', color: 'var(--neutral-500)', marginTop: '4px' }}>شامل جميع التكاليف</span>
                   </div>
-                  <Link href="/courses/hr-ai" className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
+                  <Link href="/courses/1" className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
                 </div>
               </div>
             </div>
@@ -322,7 +322,7 @@ export default function Home() {
                     </div>
                     <span style={{ fontSize: '12px', color: 'var(--neutral-500)', marginTop: '4px' }}>شامل جميع التكاليف</span>
                   </div>
-                  <Link href="/courses/finance" className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
+                  <Link href="/courses/2" className="btn-secondary" style={{ padding: '4px 16px', fontSize: '14px' }}>التفاصيل</Link>
                 </div>
               </div>
             </div>
@@ -339,7 +339,7 @@ export default function Home() {
           <div className={styles.whyContent}>
             <span className={styles.whySubtitle}>لماذا أكاديمية المسار الدولية للتدريب؟</span>
             <h2 className={styles.whyTitle}>من الخبرة إلى <span className={styles.highlightGreen}>التميّز المهني </span> في سوق العمل</h2>
-            <p className={styles.whyDescription}>أكاديمية دولية للتدريب الاحترفي تجمع بين التدريب الاحترافي  و جولات سياحية في أجمل المدن بالاضافة الى برامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.</p>
+            <p className={styles.whyDescription}>أكاديمية دولية للتدريب الاحترافي تجمع بين التدريب الاحترافي  و جولات سياحية في أجمل المدن بالاضافة الى برامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.</p>
             <ul className={styles.whyList}>
               <li>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={styles.iconCheckOrange}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
