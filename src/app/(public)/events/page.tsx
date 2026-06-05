@@ -122,9 +122,9 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
 
                   {/* Footer CTA */}
                   <div className={styles.cardFooter}>
-                    <button className={`btn-primary ${styles.detailsBtn}`} style={{ width: '100%', textAlign: 'center' }}>
+                    <Link href={`/events/${event.id}`} className={`btn-primary ${styles.detailsBtn}`} style={{ width: '100%', textAlign: 'center', display: 'block' }}>
                       التفاصيل
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

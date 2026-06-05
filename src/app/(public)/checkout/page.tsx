@@ -76,50 +76,50 @@ function CheckoutForm() {
                    <div className={styles.form}>
                       <div className={styles.row}>
                         <div className={styles.formGroup}>
-                           <label>الاسم الأول</label>
-                           <input type="text" value={p.firstName} onChange={(e) => updateParticipant(index, 'firstName', e.target.value)} placeholder="الاسم الأول" />
+                           <label>الاسم الأول <span style={{color: 'red'}}>*</span></label>
+                           <input type="text" required value={p.firstName} onChange={(e) => updateParticipant(index, 'firstName', e.target.value)} placeholder="الاسم الأول" />
                         </div>
                         <div className={styles.formGroup}>
-                           <label>اسم العائلة</label>
-                           <input type="text" value={p.lastName} onChange={(e) => updateParticipant(index, 'lastName', e.target.value)} placeholder="اسم العائلة" />
-                        </div>
-                      </div>
-
-                      <div className={styles.row}>
-                        <div className={styles.formGroup}>
-                           <label>البريد الإلكتروني</label>
-                           <input type="email" value={p.email} onChange={(e) => updateParticipant(index, 'email', e.target.value)} placeholder="example@email.com" />
-                        </div>
-                        <div className={styles.formGroup}>
-                           <label>رقم الهاتف</label>
-                           <input type="tel" value={p.phone} onChange={(e) => updateParticipant(index, 'phone', e.target.value)} placeholder="+966 5X XXX XXXX" />
+                           <label>اسم العائلة <span style={{color: 'red'}}>*</span></label>
+                           <input type="text" required value={p.lastName} onChange={(e) => updateParticipant(index, 'lastName', e.target.value)} placeholder="اسم العائلة" />
                         </div>
                       </div>
 
                       <div className={styles.row}>
                         <div className={styles.formGroup}>
-                           <label>المسمى الوظيفي</label>
-                           <input type="text" value={p.jobTitle} onChange={(e) => updateParticipant(index, 'jobTitle', e.target.value)} placeholder="مثال: مدير مشروع" />
+                           <label>البريد الإلكتروني <span style={{color: 'red'}}>*</span></label>
+                           <input type="email" required value={p.email} onChange={(e) => updateParticipant(index, 'email', e.target.value)} placeholder="example@email.com" />
                         </div>
                         <div className={styles.formGroup}>
-                           <label>اسم الشركة</label>
-                           <input type="text" value={p.company} onChange={(e) => updateParticipant(index, 'company', e.target.value)} placeholder="اسم جهة العمل" />
+                           <label>رقم الهاتف <span style={{color: 'red'}}>*</span></label>
+                           <input type="tel" required value={p.phone} onChange={(e) => updateParticipant(index, 'phone', e.target.value)} placeholder="+966 5X XXX XXXX" />
+                        </div>
+                      </div>
+
+                      <div className={styles.row}>
+                        <div className={styles.formGroup}>
+                           <label>المسمى الوظيفي <span style={{color: 'red'}}>*</span></label>
+                           <input type="text" required value={p.jobTitle} onChange={(e) => updateParticipant(index, 'jobTitle', e.target.value)} placeholder="مثال: مدير مشروع" />
+                        </div>
+                        <div className={styles.formGroup}>
+                           <label>اسم الشركة <span style={{color: 'red'}}>*</span></label>
+                           <input type="text" required value={p.company} onChange={(e) => updateParticipant(index, 'company', e.target.value)} placeholder="اسم جهة العمل" />
                         </div>
                       </div>
 
                       <div className={styles.formGroup}>
-                         <label>العنوان</label>
-                         <input type="text" value={p.address} onChange={(e) => updateParticipant(index, 'address', e.target.value)} placeholder="الشارع، المبنى، الحي..." />
+                         <label>العنوان <span style={{color: 'red'}}>*</span></label>
+                         <input type="text" required value={p.address} onChange={(e) => updateParticipant(index, 'address', e.target.value)} placeholder="الشارع، المبنى، الحي..." />
                       </div>
 
                       <div className={styles.row}>
                         <div className={styles.formGroup}>
-                           <label>المدينة</label>
-                           <input type="text" value={p.city} onChange={(e) => updateParticipant(index, 'city', e.target.value)} placeholder="المدينة" />
+                           <label>المدينة <span style={{color: 'red'}}>*</span></label>
+                           <input type="text" required value={p.city} onChange={(e) => updateParticipant(index, 'city', e.target.value)} placeholder="المدينة" />
                         </div>
                         <div className={styles.formGroup}>
-                           <label>البلد</label>
-                           <input type="text" value={p.country} onChange={(e) => updateParticipant(index, 'country', e.target.value)} placeholder="الدولة" />
+                           <label>البلد <span style={{color: 'red'}}>*</span></label>
+                           <input type="text" required value={p.country} onChange={(e) => updateParticipant(index, 'country', e.target.value)} placeholder="الدولة" />
                         </div>
                       </div>
                    </div>
@@ -132,6 +132,15 @@ function CheckoutForm() {
                  </svg>
                  إضافة مشارك
                </button>
+
+               <div style={{ marginTop: '24px', padding: '16px 20px', backgroundColor: 'var(--primary-50)', borderRight: '4px solid var(--primary-500)', borderRadius: '8px', display: 'flex', gap: '16px', alignItems: 'flex-start', textAlign: 'right' }}>
+                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--primary-600)" style={{ width: '24px', height: '24px', flexShrink: 0, marginTop: '2px' }}>
+                   <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                 </svg>
+                 <p style={{ margin: 0, color: 'var(--secondary-900)', fontSize: '15px', lineHeight: '1.6' }}>
+                   <strong>ملاحظة هامة:</strong> سيتم إرسال تفاصيل الحجز، تذاكر الدخول، وأي تحديثات متعلقة بالبرنامج التدريبي مباشرة وبشكل تلقائي إلى <strong>البريد الإلكتروني</strong> الخاص بكل مشارك. يرجى التأكد من صحة العناوين المدخلة.
+                 </p>
+               </div>
 
             </div>
 

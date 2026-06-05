@@ -21,6 +21,9 @@
 
   /* Accent - Gold */
   --accent-50: #F9F5EC;
+  --accent-100: #FFF1C3;
+  --accent-300: #FFC600;
+  --accent-400: #E5AD3D;
   --accent-500: #C69C38;
   /* Logo */
   --accent-700: #9E7C2D;
@@ -83,7 +86,10 @@ body {
   overflow-x: clip;
 }
 
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
   font-family: inherit;
 }
 
@@ -201,4 +207,9 @@ a {
 
 .btn-secondary:hover {
   background-color: var(--primary-100);
+}
+
+/* Hide yellow dashed circles from all hero sections */
+[class*="decorativeShape1"] {
+  display: none !important;
 }

@@ -219,7 +219,7 @@ function TrainingTourismContent() {
                       <span className={styles.originalPrice}>{course.originalPrice}</span>
                       <span className={styles.currentPrice}>${course.price}</span>
                     </div>
-                    <Link href={`/courses/${course.id}`} className={`btn-secondary ${styles.detailsBtn}`}>
+                    <Link href={`/training-tourism/${course.id}`} className={`btn-secondary ${styles.detailsBtn}`}>
                       التفاصيل
                     </Link>
                   </div>

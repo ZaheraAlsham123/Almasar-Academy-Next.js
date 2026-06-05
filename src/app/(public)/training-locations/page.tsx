@@ -51,7 +51,6 @@ export default async function TrainingLocations({ searchParams }: { searchParams
           </div>
           <div className={inPersonStyles.heroVisual}>
             <div className={inPersonStyles.heroImageWrapper}>
-              <div className={inPersonStyles.decorativeShape1}></div>
               <div className={inPersonStyles.decorativeShape3}></div>
               <div className={inPersonStyles.heroImageContainer}>
                 <img

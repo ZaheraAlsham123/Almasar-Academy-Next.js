@@ -1176,7 +1176,7 @@
 /* Participant Reviews Section */
 .reviewsSection {
   padding: var(--spacing-3xl) 0;
-  background-color: var(--background);
+  background-color: var(--surface);
   position: relative;
   overflow: hidden;
 }
@@ -1343,7 +1343,7 @@
 /* Chairman Message Section */
 .chairmanSection {
   padding: var(--spacing-3xl) 0;
-  background-color: var(--surface);
+  background-color: var(--background);
 }
 
 .chairmanTitle {

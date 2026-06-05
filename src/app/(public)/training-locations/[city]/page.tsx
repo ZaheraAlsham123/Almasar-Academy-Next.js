@@ -32,7 +32,6 @@ export default async function CityCourses({ params }: { params: Promise<{ city: 
           </div>
           <div className={styles.heroVisual}>
             <div className={styles.heroImageWrapper}>
-              <div className={styles.decorativeShape1}></div>
               <div className={styles.decorativeShape3}></div>
               <div className={styles.heroImageContainer}>
                 <img
@@ -52,9 +51,10 @@ export default async function CityCourses({ params }: { params: Promise<{ city: 
             {cityCourses.map((course) => (
               <div key={course.id} className={styles.courseCard}>
                 <div className={styles.courseCoverInPerson}>
-                  <div className={styles.coverPattern}></div>
-                  <div className={styles.coverCircle}></div>
-                  <div className={styles.coverCircle2}></div>
+                  <div className={styles.coverPattern}>
+                    <div className={styles.coverCircle} style={{ backgroundColor: 'var(--secondary-900)', opacity: 0.05 }}></div>
+                    <div className={styles.coverCircle2} style={{ backgroundColor: 'var(--secondary-900)', opacity: 0.02 }}></div>
+                  </div>
                   <div className={styles.coverInstructor}>
                     <img src={course.instructorImg} alt={course.trainer} />
                   </div>
@@ -63,35 +63,45 @@ export default async function CityCourses({ params }: { params: Promise<{ city: 
                     <h4 className={styles.coverTitle}>{course.title}</h4>
                     <p className={styles.coverSubtitle}>مع {course.trainer}</p>
                     <div className={styles.coverBadge}>
-                      {course.type} - {course.location}
+                      {course.type.replace(' ', ' - ')} - {course.location}
                     </div>
                   </div>
                 </div>
-                <div className={styles.courseContent}>
-                  <span className={styles.courseTypeInPerson}>{course.type} - {course.location}</span>
-                  <p className={styles.courseTitle}>{course.title}</p>
-                  
-                  <p className={styles.courseDescription} style={{ fontSize: '14px', color: 'var(--neutral-600)', fontWeight: 600, marginBottom: 'var(--spacing-lg)', marginTop: 'var(--spacing-md)' }}>
+                <div className={styles.cardContent}>
+                  <span className={styles.courseTypeInPerson}>{course.type.replace(' ', ' - ')} - {course.location}</span>
+                  <h3 className={styles.courseTitle}>{course.title}</h3>
+                  <p className={styles.courseDescription}>
                     {getInPersonDescription(course.title, course.location)}
                   </p>
 
-                  <p className={styles.courseTrainer}>تقديم: {course.trainer}</p>
-                  <div className={styles.courseMeta}>
-                    <span style={{ display: 'flex', alignItems: 'center' }}>
-                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={styles.iconSmall}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                      {course.duration}
-                    </span>
-                    <span style={{ display: 'flex', alignItems: 'center' }}>
-                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={styles.iconSmall}><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
-                      {course.date}
-                    </span>
+                  <div className={styles.trainerInfo}>
+                    <img src={course.instructorImg} alt={course.trainer} className={styles.trainerImage} />
+                    <span className={styles.trainerName}>المدرب: {course.trainer}</span>
                   </div>
-                  <div className={styles.courseFooter}>
-                    <div className={styles.priceContainer}>
-                      <span className={styles.courseOriginalPrice}>{course.originalPrice}</span>
-                      <span className={styles.coursePrice}>{course.price}</span>
+
+                  <div className={styles.metaInfo}>
+                    <div className={styles.metaItem}>
+                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={styles.metaIcon}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      {course.duration}
                     </div>
-                    <Link href={`/courses/${course.id}`} className="btn-secondary" style={{ padding: '6px 20px', fontSize: '14px' }}>التفاصيل</Link>
+                    <div className={styles.metaItem}>
+                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={styles.metaIcon}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                      </svg>
+                      {course.date}
+                    </div>
+                  </div>
+
+                  <div className={styles.cardFooter}>
+                    <div className={styles.priceContainer}>
+                      {course.originalPrice && <span className={styles.originalPrice}>{course.originalPrice}</span>}
+                      <span className={styles.currentPrice}>{course.price}</span>
+                    </div>
+                    <Link href={`/courses/${course.id}`} className={`btn-secondary ${styles.detailsBtn}`}>
+                      التفاصيل
+                    </Link>
                   </div>
                 </div>
               </div>

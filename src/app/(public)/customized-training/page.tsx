@@ -187,7 +187,7 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
 
                   {/* Footer CTA */}
                   <div className={styles.cardFooter}>
-                    <Link href="/contact" className="btn-primary" style={{ width: '100%', textAlign: 'center', display: 'block', padding: '10px' }}>
+                    <Link href={`/customized-training/contact?title=${encodeURIComponent(course.title)}`} className="btn-primary" style={{ width: '100%', textAlign: 'center', display: 'block', padding: '10px' }}>
                       تواصل معنا لتخصيص التدريب
                     </Link>
                   </div>

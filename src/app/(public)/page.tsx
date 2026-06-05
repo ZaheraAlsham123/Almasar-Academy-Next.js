@@ -362,7 +362,7 @@ export default function Home() {
             <div className={styles.dotsBottom}></div>
 
             <div className={styles.imageMain}>
-              <img src="/why-us-presentation.jpg" alt="تدريب شامل في أجمل المدن السياحية" />
+              <img src="/image_8.jpg" alt="تدريب شامل في أجمل المدن السياحية" />
             </div>
             <div className={styles.imageOverlay}>
               <img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="برامج أونلاين تفاعلية" />
