@@ -6,6 +6,7 @@ import { getInPersonDescription, getOnlineDescription } from '../../../utils/cou
 import { allInPersonCourses, allOnlineCourses } from '../../../utils/coursesData';
 
 // Combine and interleave them to make it look diverse
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const combinedCourses: any[] = [];
 const maxLen = Math.max(allInPersonCourses.length, allOnlineCourses.length);
 for (let i = 0; i < maxLen; i++) {
@@ -159,7 +160,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
             {currentCourses.map((course) => {
               if (course.isOnline) {
                 return (
-                  <div key={course.id} className={onlineStyles.courseCard}>
+                  <div key={`online-${course.id}`} className={onlineStyles.courseCard}>
                     <div className={onlineStyles.courseCoverOnline}>
                       <div className={onlineStyles.coverPattern}></div>
                       <div className={onlineStyles.coverCircle}></div>
@@ -218,7 +219,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
                 );
               } else {
                 return (
-                  <div key={course.id} className={inPersonStyles.courseCard}>
+                  <div key={`inperson-${course.id}`} className={inPersonStyles.courseCard}>
                     <div className={inPersonStyles.courseCoverInPerson}>
                       <div className={inPersonStyles.coverPattern}>
                         <div className={inPersonStyles.coverCircle} style={{ backgroundColor: 'var(--secondary-900)', opacity: 0.05 }}></div>

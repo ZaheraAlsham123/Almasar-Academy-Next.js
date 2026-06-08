@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+
 import styles from '../../courses/[id]/details.module.css'; // Reusing exact CSS for 100% unified visual identity
 import { allOnlineCourses } from '../../../../utils/coursesData';
 

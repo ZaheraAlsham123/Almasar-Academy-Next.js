@@ -1,0 +1,105 @@
+.wrapper {
+  margin-bottom: var(--spacing-xl);
+  margin-left: var(--spacing-lg);
+  margin-right: var(--spacing-lg);
+}
+
+.toggleButton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  color: var(--secondary-900);
+}
+
+.buttonContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  color: var(--secondary-900);
+  transition: color var(--transition-normal);
+}
+
+.buttonText {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secondary-900);
+  transition: color var(--transition-normal);
+}
+
+.chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--secondary-900);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color var(--transition-normal);
+}
+
+/* Hover State */
+.toggleButton:hover {
+  background-color: var(--primary-500);
+  border-color: var(--primary-500);
+}
+
+.toggleButton:hover .buttonText,
+.toggleButton:hover .icon,
+.toggleButton:hover .chevron {
+  color: white;
+}
+
+/* Active State */
+.toggleButton.active {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+  background-color: var(--primary-500);
+  border-color: var(--primary-500);
+}
+
+.toggleButton.active .buttonText,
+.toggleButton.active .icon,
+.toggleButton.active .chevron {
+  color: white;
+}
+
+.toggleButton.active .chevron {
+  transform: rotate(180deg);
+}
+
+.filterContainer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.filterContainer.open {
+  grid-template-rows: 1fr;
+}
+
+.filterContent {
+  min-height: 0;
+}
+
+.innerBox {
+  /* The sidebar itself will provide the padding and border, we just need space above it */
+}
+
+/* Ensure the inner sidebar connects seamlessly to the toggle button header */
+.innerBox>* {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-top: none !important;
+  margin-top: 0 !important;
+}

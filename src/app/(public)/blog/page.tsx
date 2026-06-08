@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
+import MobileFilterWrapper from '../../../components/common/MobileFilterWrapper';
 import styles from './blog.module.css';
-import { allInPersonCourses } from '../../../utils/coursesData';
+
 import Pagination from '../../../components/common/Pagination';
 
 import { blogPosts } from '../../../utils/blogData';
@@ -48,6 +49,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       {/* Main Content */}
       <div className={`container ${styles.mainContent}`}>
         {/* Sidebar Filters */}
+        <MobileFilterWrapper>
         <aside className={styles.sidebar}>
           <div className={styles.filterGroup}>
             <h3>التصنيفات</h3>
@@ -80,8 +82,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
             </label>
           </div>
 
-          <button className="btn-primary" style={{ width: '100%' }}>تطبيق</button>
+          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق</button>
         </aside>
+        </MobileFilterWrapper>
 
         {/* Blog Grid */}
         <div>

@@ -523,7 +523,7 @@
 }
 
 .courseCover {
-  height: 220px;
+  height: 250px;
   background: linear-gradient(135deg, var(--primary-600, #047857) 0%, var(--primary-400, #34d399) 100%);
   position: relative;
   overflow: hidden;
@@ -534,7 +534,7 @@
 }
 
 .courseCoverInPerson {
-  height: 220px;
+  height: 210px;
   background: #FEF3C7;
   position: relative;
   overflow: hidden;
@@ -542,6 +542,7 @@
   align-items: center;
   color: var(--secondary-900);
   padding: var(--spacing-lg);
+
 }
 
 .coverPattern {
@@ -611,7 +612,7 @@
 .coverLogo {
   height: 50px;
   position: absolute;
-  top: 0;
+  top: -5;
   right: 0;
   opacity: 0.95;
   object-fit: contain;

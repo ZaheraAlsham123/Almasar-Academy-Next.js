@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import MobileFilterWrapper from '../../../components/common/MobileFilterWrapper';
 import styles from './events.module.css';
 import { eventsData } from '../../../utils/eventsData';
 
@@ -13,6 +14,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
   const pageStr = resolvedSearchParams?.page;
   const page = parseInt(typeof pageStr === 'string' ? pageStr : '1', 10) || 1;
   const eventsPerPage = 4;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const totalPages = Math.ceil(eventsData.length / eventsPerPage);
   const currentEvents = eventsData.slice((page - 1) * eventsPerPage, page * eventsPerPage);
 
@@ -50,6 +52,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
       {/* Main Content */}
       <div className={`container ${styles.mainContent}`}>
         {/* Sidebar Filters */}
+        <MobileFilterWrapper>
         <aside className={styles.sidebar}>
           <div className={styles.filterGroup}>
             <h3>التصنيفات</h3>
@@ -80,8 +83,9 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
             </label>
           </div>
 
-          <button className="btn-primary" style={{ width: '100%' }}>تطبيق الفرز</button>
+          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفرز</button>
         </aside>
+        </MobileFilterWrapper>
 
         {/* Events Grid */}
         <div>

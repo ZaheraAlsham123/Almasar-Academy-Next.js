@@ -1,7 +1,8 @@
 'use client';
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import MobileFilterWrapper from '../../../components/common/MobileFilterWrapper';
+
 import { useSearchParams } from 'next/navigation';
 import styles from './training-tourism.module.css';
 import { tourismCourses } from '../../../utils/tourismCoursesData';
@@ -69,6 +70,7 @@ function TrainingTourismContent() {
 
       <div className={`container ${styles.mainContent}`}>
         {/* Filters Sidebar */}
+        <MobileFilterWrapper>
         <aside className={styles.sidebar}>
           <div className={styles.filterGroup}>
             <h3>الموقع</h3>
@@ -150,8 +152,9 @@ function TrainingTourismContent() {
             </label>
           </div>
 
-          <button className="btn-primary" style={{ width: '100%' }}>تطبيق الفلاتر</button>
+          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
         </aside>
+        </MobileFilterWrapper>
 
         {/* Courses Grid */}
         <div>

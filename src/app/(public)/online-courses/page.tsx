@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import styles from './online-courses.module.css';
+import MobileFilterWrapper from '../../../components/common/MobileFilterWrapper';
 import Pagination from '../../../components/common/Pagination';
 import { getOnlineDescription } from '../../../utils/courseDescriptions';
 import { allOnlineCourses } from '../../../utils/coursesData';
@@ -62,6 +63,7 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
       </section>
 
       <div id="courses" className={`container ${styles.mainContent}`}>
+        <MobileFilterWrapper>
         <aside className={styles.sidebar}>
           <div className={styles.filterGroup}>
             <h3>المجال</h3>
@@ -121,8 +123,9 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
             </label>
           </div>
 
-          <button className="btn-primary" style={{ width: '100%' }}>تطبيق الفلاتر</button>
+          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
         </aside>
+        </MobileFilterWrapper>
 
         <div>
           <div className={styles.coursesGrid}>

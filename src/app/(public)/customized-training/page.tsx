@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import MobileFilterWrapper from '../../../components/common/MobileFilterWrapper';
 import styles from './customized-training.module.css';
 import { allInPersonCourses } from '../../../utils/coursesData';
 import Pagination from '../../../components/common/Pagination';
@@ -103,8 +104,9 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
       </section>
 
       {/* Main Content */}
-      <div className={`container ${styles.mainContent}`}>
+      <div id="courses" className={`container ${styles.mainContent}`}>
         {/* Sidebar Filters */}
+        <MobileFilterWrapper>
         <aside className={styles.sidebar}>
           <div className={styles.filterGroup}>
             <h3>المجال</h3>
@@ -138,8 +140,9 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
             </label>
           </div>
 
-          <button className="btn-primary" style={{ width: '100%' }}>تطبيق الفلاتر</button>
+          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
         </aside>
+        </MobileFilterWrapper>
 
         {/* Courses Grid */}
         <div>

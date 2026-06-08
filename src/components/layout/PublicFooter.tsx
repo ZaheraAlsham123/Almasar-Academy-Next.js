@@ -22,7 +22,7 @@ export default function PublicFooter() {
                 priority
               />
             </Link>
-            <p className={styles.brandDesc}> أكاديمية دولية للتدريب الاحترفي تجمع بين التدريب الشامل في مختلف البلدان وبرامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.
+            <p className={styles.brandDesc}> أكاديمية دولية للتدريب الاحترافي تجمع بين التدريب العملي, بالاضافة إلى جولات سياحية في اجمل المدن وبرامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.
             </p>
           </div>
 
@@ -31,10 +31,11 @@ export default function PublicFooter() {
             <h3 className={styles.linksTitle}>روابط سريعة</h3>
             <ul>
               <li><Link href="/">الرئيسية</Link></li>
-              <li><Link href="/courses?type=in-person">التدريب الحضوري</Link></li>
-              <li><Link href="/courses?type=online">التدريب اونلاين</Link></li>
+              <li><Link href="/courses?type=in-person">التدريبات الوجاهية</Link></li>
+              <li><Link href="/courses?type=online">التدريبات الاونلاين</Link></li>
+              <li><Link href="/courses?type=online">التدريب و السياحة</Link></li>
+              <li><Link href="/courses?type=online">التدريبات المخصصة</Link></li>
               <li><Link href="/about-us">من نحن</Link></li>
-              <li><Link href="/attendance-policy">سياسة الحضور الأونلاين</Link></li>
               <li><Link href="/beneficiary-policy">سياسة المستفيد</Link></li>
               <li><Link href="/guidelines">الأدلة الارشادية</Link></li>
             </ul>
@@ -44,10 +45,8 @@ export default function PublicFooter() {
           <div className={styles.footerLinks}>
             <h3 className={styles.linksTitle}>الأقسام</h3>
             <ul>
-              <li><Link href="/complaints">آلية استقبال الشكاوى</Link></li>
               <li><Link href="/privacy">سياسة الخصوصية</Link></li>
               <li><Link href="/terms">الشروط و الأحكام</Link></li>
-              <li><Link href="/verify">التحقق من الشهادات</Link></li>
             </ul>
           </div>
 
