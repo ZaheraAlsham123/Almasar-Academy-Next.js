@@ -477,8 +477,7 @@
 
 .linkText {
   color: var(--primary-500);
-
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   transition: color var(--transition-fast);
 }

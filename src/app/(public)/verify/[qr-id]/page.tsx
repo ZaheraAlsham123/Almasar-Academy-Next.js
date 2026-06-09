@@ -1,44 +1,100 @@
 import styles from './verify.module.css';
 
 export default async function VerifyCertificate({ params }: { params: Promise<{ 'qr-id': string }> }) {
-  const resolvedParams = await params;
-  const qrId = resolvedParams['qr-id'];
+   const resolvedParams = await params;
+   const qrId = resolvedParams['qr-id'];
 
-  return (
-    <div className={styles.container}>
-      <div className={`container ${styles.verifyWrapper}`}>
-         <div className={styles.card}>
-            <div className={styles.header}>
-               <div className={styles.statusIcon}>✅</div>
-               <h1 className={styles.title}>شهادة معتمدة وموثقة</h1>
-               <p className={styles.subtitle}>رقم المرجع: {qrId}</p>
+   return (
+      <div className={styles.container}>
+         <div className={`container ${styles.verifyWrapper}`}>
+
+            <div className={styles.headerTitle}>
+               <h1>تحليل البيانات المتقدم باستخدام Power BI</h1>
             </div>
 
-            <div className={styles.detailsGrid}>
-               <div className={styles.detailItem}>
-                  <span className={styles.label}>اسم المتدرب</span>
-                  <strong className={styles.value}>سالم عبد الله الرحبي</strong>
-               </div>
-               <div className={styles.detailItem}>
-                  <span className={styles.label}>اسم الدورة التدريبية</span>
-                  <strong className={styles.value}>تحليل البيانات المتقدم باستخدام Power BI</strong>
-               </div>
-               <div className={styles.detailItem}>
-                  <span className={styles.label}>تاريخ الإصدار</span>
-                  <strong className={styles.value}>20 مايو 2026</strong>
-               </div>
-               <div className={styles.detailItem}>
-                  <span className={styles.label}>حالة الاعتماد</span>
-                  <strong className={styles.valueSuccess}>سارية المفعول ومعتمدة</strong>
-               </div>
-            </div>
+            <div className={styles.contentGrid}>
+               {/* Left Column - Information */}
+               <div className={styles.infoColumn}>
+                  <div className={styles.verificationBox}>
+                     <div className={styles.profileIcon}>
+                        <svg width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        <div className={styles.verifiedBadge}>✅</div>
+                     </div>
+                     <div className={styles.verificationDetails}>
+                        <h2>تم إكمالها بواسطة سالم عبد الله الرحبي</h2>
+                        <p className={styles.date}>20 مايو 2026</p>
+                        <p className={styles.duration}>15 ساعة (تقريباً)</p>
+                        <p className={styles.verifyText}>
+                           حساب سالم عبد الله الرحبي موثق. تقر أكاديمية المسار الدولية إكماله بنجاح لدورة <strong>تحليل البيانات المتقدم باستخدام Power BI</strong>.
+                        </p>
+                     </div>
+                  </div>
 
-            <div className={styles.accreditationInfo}>
-               <h3>جهة الاعتماد</h3>
-               <p>تم إصدار هذه الشهادة واعتمادها من قبل <strong>أكاديمية المسار الدولية</strong>، وهي مؤسسة تدريبية معتمدة من وزارة التعليم العالي والبحث العلمي والابتكار بسلطنة عُمان.</p>
+                  <div className={styles.courseBox}>
+                     <div className={styles.courseLogo}>
+                        <span>M</span>
+                     </div>
+                     <div className={styles.courseInfo}>
+                        <h3>تحليل البيانات المتقدم باستخدام Power BI</h3>
+                        <p>أكاديمية المسار الدولية</p>
+                     </div>
+                     <div className={styles.enrollBtn}>
+                        <button className="btn-primary">التسجيل في الدورة</button>
+                     </div>
+                  </div>
+
+                  <div className={styles.skillsSection}>
+                     <h3>المهارات المكتسبة</h3>
+                     <div className={styles.skillsList}>
+                        <span className={styles.skillPill}>تحليل البيانات</span>
+                        <span className={styles.skillPill}>Power BI</span>
+                        <span className={styles.skillPill}>تصور البيانات</span>
+                        <span className={styles.skillPill}>ذكاء الأعمال</span>
+                        <span className={styles.skillPill}>إعداد التقارير</span>
+                        <span className={styles.skillPill}>DAX</span>
+                        <span className={styles.skillPill}>النمذجة</span>
+                     </div>
+                  </div>
+               </div>
+
+               {/* Right Column - Certificate Visual */}
+               <div className={styles.certificateColumn}>
+                  <div className={styles.certificateVisual}>
+                     <div className={styles.certInner}>
+                        <div className={styles.certHeader}>
+                           <div className={styles.certLogo}>
+                              <span>M</span> أكاديمية المسار الدولية
+                           </div>
+                           <div className={styles.certTitleRight}>COURSE CERTIFICATE</div>
+                        </div>
+
+                        <div className={styles.certBody}>
+                           <p className={styles.certDate}>20 مايو 2026</p>
+                           <h2 className={styles.certName}>سالم عبد الله الرحبي</h2>
+                           <p className={styles.certHasCompleted}>أكمل بنجاح الدورة التدريبية</p>
+                           <h3 className={styles.certCourse}>تحليل البيانات المتقدم باستخدام Power BI</h3>
+                           <p className={styles.certAuth}>دورة تدريبية معتمدة ومقدمة عن بُعد عبر منصة أكاديمية المسار الدولية ومصرحة رسمياً.</p>
+                        </div>
+
+                        <div className={styles.certFooter}>
+                           <div className={styles.certSignatures}>
+                              <div className={styles.sign}>
+                                 <div className={styles.signImage}>Ahmad Al-Masar</div>
+                                 <p>المدير العام للأكاديمية</p>
+                              </div>
+                           </div>
+                           <div className={styles.certVerifyLink}>
+                              <p>التحقق من صحة الشهادة:</p>
+                              <a href={`http://localhost:3000/verify/${qrId}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                                 mita.edu.om/verify/{qrId}
+                              </a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
             </div>
          </div>
       </div>
-    </div>
-  );
+   );
 }

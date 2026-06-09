@@ -62,10 +62,10 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
               <svg className={inPersonStyles.searchIcon} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
-              <input 
-                type="text" 
-                className={inPersonStyles.searchInput} 
-                placeholder="ابحث عن دورتك التدريبية (مثال: الإدارة، التسويق...)" 
+              <input
+                type="text"
+                className={inPersonStyles.searchInput}
+                placeholder="ابحث عن دورتك التدريبية (مثال: الإدارة، التسويق...)"
               />
               <button className={inPersonStyles.searchButton}>بحث</button>
             </div>
@@ -77,6 +77,9 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
         <aside className={inPersonStyles.sidebar}>
           <div className={inPersonStyles.filterGroup}>
             <h3>الموقع</h3>
+            <label className={inPersonStyles.filterLabel}>
+              <input type="checkbox" /> أونلاين
+            </label>
             <label className={inPersonStyles.filterLabel}>
               <input type="checkbox" /> اسطنبول، تركيا
             </label>

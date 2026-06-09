@@ -45,6 +45,7 @@ export default function PublicFooter() {
           <div className={styles.footerLinks}>
             <h3 className={styles.linksTitle}>الأقسام</h3>
             <ul>
+              <li><Link href="/verify">تحقق من شهادة صادرة</Link></li>
               <li><Link href="/privacy">سياسة الخصوصية</Link></li>
               <li><Link href="/terms">الشروط و الأحكام</Link></li>
             </ul>

@@ -15,50 +15,50 @@ function AuthForm() {
         <Link href="/" className={styles.backButton} aria-label="العودة للرئيسية">
           <span className={styles.backText}>رجوع</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
+            <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </Link>
         <div className={styles.header}>
-           <Link href="/" className={styles.logoLink}>
-             <Image src="/logo.png" alt="أكاديمية المسار" width={160} height={80} className={styles.logoImage} priority />
-           </Link>
-           <h2>{isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد'}</h2>
-           <p>{isLogin ? 'مرحباً بعودتك! يرجى إدخال بياناتك للمتابعة.' : 'ابدأ رحلتك التعليمية معنا اليوم.'}</p>
+          <Link href="/" className={styles.logoLink}>
+            <Image src="/logo.png" alt="أكاديمية المسار" width={160} height={80} className={styles.logoImage} priority />
+          </Link>
+          <h2>{isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد'}</h2>
+          <p>{isLogin ? 'مرحباً بعودتك! يرجى إدخال بياناتك للمتابعة.' : 'ابدأ رحلتك التعليمية معنا اليوم.'}</p>
         </div>
 
         <form className={styles.form}>
-           {!isLogin && (
-             <div className={styles.formGroup}>
-                <label>الاسم الكامل</label>
-                <input type="text" placeholder="أدخل اسمك الكريم" required />
-             </div>
-           )}
-           <div className={styles.formGroup}>
-              <label>البريد الإلكتروني</label>
-              <input type="email" placeholder="example@domain.com" required />
-           </div>
-           <div className={styles.formGroup}>
-              <label>كلمة المرور</label>
-              <input type="password" placeholder="••••••••" required />
-           </div>
-           
-           {isLogin && (
-             <div className={styles.forgotPassword}>
-               <Link href="#">نسيت كلمة المرور؟</Link>
-             </div>
-           )}
+          {!isLogin && (
+            <div className={styles.formGroup}>
+              <label>الاسم الكامل</label>
+              <input type="text" placeholder="أدخل اسمك الكريم" required />
+            </div>
+          )}
+          <div className={styles.formGroup}>
+            <label>البريد الإلكتروني</label>
+            <input type="email" placeholder="example@domain.com" required />
+          </div>
+          <div className={styles.formGroup}>
+            <label>كلمة المرور</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
 
-           <button type="submit" className={`btn-primary ${styles.submitBtn}`}>
-             {isLogin ? 'دخول' : 'إنشاء حساب'}
-           </button>
+          {isLogin && (
+            <div className={styles.forgotPassword}>
+              <Link href="/forgot-password">نسيت كلمة المرور؟</Link>
+            </div>
+          )}
+
+          <button type="submit" className={`btn-primary ${styles.submitBtn}`}>
+            {isLogin ? 'دخول' : 'إنشاء حساب'}
+          </button>
         </form>
 
         <div className={styles.toggleText}>
-           {isLogin ? (
-             <p>ليس لديك حساب؟ <button type="button" onClick={() => setIsLogin(false)} className={styles.toggleBtn}>سجل الآن</button></p>
-           ) : (
-             <p>لديك حساب بالفعل؟ <button type="button" onClick={() => setIsLogin(true)} className={styles.toggleBtn}>تسجيل الدخول</button></p>
-           )}
+          {isLogin ? (
+            <p>ليس لديك حساب؟ <button type="button" onClick={() => setIsLogin(false)} className={styles.toggleBtn}>سجل الآن</button></p>
+          ) : (
+            <p>لديك حساب بالفعل؟ <button type="button" onClick={() => setIsLogin(true)} className={styles.toggleBtn}>تسجيل الدخول</button></p>
+          )}
         </div>
       </div>
     </div>

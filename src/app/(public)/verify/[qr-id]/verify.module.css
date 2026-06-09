@@ -1,99 +1,300 @@
 .container {
-  background-color: var(--secondary-50);
+  background-color: var(--background);
   min-height: calc(100vh - 80px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-3xl) 0;
+  padding: var(--spacing-2xl) 0;
 }
 
 .verifyWrapper {
-  max-width: 600px;
   width: 100%;
 }
 
-.card {
-  background-color: var(--surface);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-3xl);
-  box-shadow: var(--shadow-lg);
-  border-top: 8px solid var(--success);
+.headerTitle {
+  margin-bottom: var(--spacing-xl);
 }
 
-.header {
-  text-align: center;
-  margin-bottom: var(--spacing-2xl);
-  border-bottom: 1px solid var(--neutral-300);
-  padding-bottom: var(--spacing-xl);
-}
-
-.statusIcon {
-  font-size: 64px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title {
-  color: var(--secondary-900);
-  margin-bottom: var(--spacing-xs);
+.headerTitle h1 {
   font-size: var(--text-h2);
+  color: var(--secondary-900);
 }
 
-.subtitle {
-  color: var(--neutral-500);
-  font-family: monospace;
-  font-size: var(--text-body2);
-}
-
-.detailsGrid {
+.contentGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-2xl);
+  gap: var(--spacing-3xl); /* Increased gap slightly for better breathing room */
 }
 
-@media (min-width: 600px) {
-  .detailsGrid {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 992px) {
+  .contentGrid {
+    grid-template-columns: 1fr 2fr; /* Info takes 1 part, Certificate takes 2 parts */
   }
 }
 
-.detailItem {
+/* Left Column */
+.infoColumn {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-xl);
 }
 
-.label {
+.verificationBox {
+  background-color: var(--primary-50);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.profileIcon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  background-color: var(--surface);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--neutral-300);
+}
+
+.verifiedBadge {
+  position: absolute;
+  bottom: 0;
+  right: -5px;
+  background-color: var(--surface);
+  border-radius: 50%;
+  font-size: 16px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verificationDetails h2 {
+  font-size: var(--text-h3);
+  margin-bottom: var(--spacing-xs);
+}
+
+.verificationDetails .date {
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--secondary-900);
+}
+
+.verificationDetails .duration {
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--secondary-900);
+}
+
+.verificationDetails .verifyText {
   color: var(--neutral-500);
   font-size: var(--text-body2);
+  line-height: 1.5;
 }
 
-.value {
+.verificationDetails .verifyText strong {
+  text-decoration: underline;
   color: var(--secondary-900);
-  font-size: var(--text-body1);
-  font-weight: 700;
 }
 
-.valueSuccess {
-  color: var(--success);
-  font-size: var(--text-body1);
-  font-weight: 700;
+.courseBox {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--neutral-300);
+  border-bottom: 1px solid var(--neutral-300);
 }
 
-.accreditationInfo {
-  background-color: var(--primary-50);
-  padding: var(--spacing-lg);
+.courseLogo {
+  width: 50px;
+  height: 50px;
+  background-color: var(--primary-100);
   border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-500);
+  font-weight: bold;
+  font-size: 24px;
+  flex-shrink: 0;
 }
 
-.accreditationInfo h3 {
-  color: var(--primary-700);
-  margin-bottom: var(--spacing-sm);
-  font-size: var(--text-h3);
+.courseInfo {
+  flex-grow: 1;
 }
 
-.accreditationInfo p {
-  color: var(--secondary-900);
+.courseInfo h3 {
+  font-size: var(--text-body1);
+  margin-bottom: 4px;
+}
+
+.courseInfo p {
   font-size: var(--text-body2);
-  line-height: 1.6;
+  color: var(--neutral-500);
+}
+
+.enrollBtn {
+  flex-shrink: 0;
+}
+
+.skillsSection h3 {
+  font-size: var(--text-body1);
+  margin-bottom: var(--spacing-md);
+}
+
+.skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.skillPill {
+  background-color: var(--secondary-50);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-body2);
+  color: var(--secondary-900);
+  font-weight: 500;
+}
+
+/* Right Column */
+.certificateVisual {
+  background-color: var(--surface);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.certInner {
+  border: 4px solid var(--secondary-50);
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  position: relative;
+  background-image: linear-gradient(to bottom right, rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10H0z" fill="%23f0f0f0" fill-opacity="0.5"/></svg>');
+}
+
+.certHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.certLogo {
+  font-weight: bold;
+  font-size: var(--text-h3);
+  color: var(--secondary-900);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.certLogo span {
+  color: var(--primary-500);
+}
+
+.certTitleRight {
+  font-family: serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--neutral-500);
+  text-transform: uppercase;
+  background-color: var(--secondary-50);
+  padding: var(--spacing-sm) var(--spacing-md);
+  position: absolute;
+  top: 0;
+  left: 40px; /* Coursera's ribbon is on the right, but since this is RTL, left is visually correct. Let's make it look like a ribbon */
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.certBody {
+  flex-grow: 1;
+}
+
+.certDate {
+  font-family: monospace;
+  color: var(--neutral-500);
+  font-size: 12px;
+  margin-bottom: var(--spacing-md);
+}
+
+.certName {
+  font-size: var(--text-h1);
+  font-family: serif;
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+}
+
+.certHasCompleted {
+  font-size: 14px;
+  color: var(--neutral-500);
+  margin-bottom: var(--spacing-md);
+}
+
+.certCourse {
+  font-size: var(--text-h2);
+  color: var(--secondary-900);
+  margin-bottom: var(--spacing-md);
+  font-family: serif;
+}
+
+.certAuth {
+  font-size: 12px;
+  color: var(--neutral-500);
+  max-width: 80%;
+}
+
+.certFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: var(--spacing-xl);
+}
+
+.sign {
+  border-top: 1px solid var(--neutral-300);
+  padding-top: 8px;
+  text-align: center;
+  width: 150px;
+}
+
+.sign p {
+  font-size: 10px;
+  color: var(--neutral-500);
+}
+
+.signImage {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 24px;
+  color: var(--secondary-900);
+  margin-bottom: 4px;
+}
+
+.certVerifyLink {
+  text-align: left; /* LTR inside RTL */
+  direction: ltr;
+}
+
+.certVerifyLink p {
+  font-size: 10px;
+  color: var(--neutral-500);
+}
+
+.certVerifyLink a {
+  font-size: 10px;
+  color: var(--primary-500);
+  text-decoration: none;
+  font-family: monospace;
 }

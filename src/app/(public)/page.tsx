@@ -11,7 +11,7 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <span className={styles.badge}>معتمد من وزارة التعليم العالي والبحث العلمي</span>
+            <span className={styles.badge}>معتمد من وزارة التعليم العالي والبحث العلمي </span>
             <h1 className={styles.title}>
               استثمر في مستقبلك مع <span className={styles.highlight}>أكاديمية المسار الدولية للتدريب الاحترافي</span>
             </h1>
