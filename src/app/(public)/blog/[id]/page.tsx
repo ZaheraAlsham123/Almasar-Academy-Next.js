@@ -54,8 +54,10 @@ export default async function BlogDetailsPage({ params }: { params: Promise<{ id
   return (
     <div className={styles.pageWrapper}>
       
-      <article className={styles.articleContainer}>
-        {/* Article Header (White Background) */}
+      <div className={`container ${styles.layout}`} style={{ paddingTop: 'var(--spacing-3xl)' }}>
+        <div className={styles.mainColumn}>
+          <article>
+            {/* Article Header (White Background) */}
         <header className={styles.articleHeader}>
           <span className={styles.categoryBadge}>{post.category}</span>
           <h1 className={styles.title}>{post.title}</h1>
@@ -93,39 +95,26 @@ export default async function BlogDetailsPage({ params }: { params: Promise<{ id
           </button>
         </div>
       </article>
-
-      {/* Related Articles Section */}
-      <section className={styles.relatedSection}>
-        <div className="container">
-          <h2 className={styles.relatedTitle}>اقرأ مقالات أخرى</h2>
-          <div className={styles.coursesGrid}>
-            {relatedPosts.map((relPost) => (
-              <div key={relPost.id} className={styles.courseCard}>
-                <div className={styles.cardCover}>
-                  <img src={relPost.coverImage} alt={relPost.title} className={styles.coverImage} />
-                  <div className={styles.locationBadge}>{relPost.category}</div>
-                </div>
-                <div className={styles.cardContent}>
-                  <h3 className={styles.courseTitle}>{relPost.title}</h3>
-                  
-                  <div className={styles.trainerInfo}>
-                    <div className={styles.trainerProfile}>
-                      <img src={relPost.authorImg} alt={relPost.author} className={styles.trainerImage} />
-                      <span className={styles.trainerName}>{relPost.author}</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.cardFooter}>
-                    <Link href={`/blog/${relPost.id}`} className={`btn-primary ${styles.detailsBtn}`} style={{ width: '100%', textAlign: 'center' }}>
-                      اقرأ المزيد
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
-      </section>
+
+        {/* Sidebar */}
+        <aside className={styles.sidebar}>
+          <div className={styles.sidebarWidget}>
+            <h3 className={styles.sidebarTitle}>اقرأ مقالات أخرى</h3>
+            <div className={styles.sidebarEventsList}>
+              {relatedPosts.map((relPost) => (
+                <Link key={relPost.id} href={`/blog/${relPost.id}`} className={styles.sidebarEventCard}>
+                  <img src={relPost.coverImage} alt={relPost.title} className={styles.sidebarEventImage} />
+                  <div className={styles.sidebarEventContent}>
+                    <span className={styles.sidebarEventCategory}>{relPost.category}</span>
+                    <h4 className={styles.sidebarEventTitle}>{relPost.title}</h4>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
 
     </div>
   );

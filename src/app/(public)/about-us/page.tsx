@@ -17,9 +17,7 @@ export default function AboutUsPage() {
             <h1 className={styles.title}>
               وجهتك نحو <span className={styles.highlight}>التميّز والإبداع</span>
             </h1>
-            <p className={styles.subtitle}>
-              تتميز أكاديمية المسار الدولية للتدريب بتقديم برامج تدريبية متطورة ومواكبة لمتطلبات سوق العمل الدولي والإقليمي، مع التزام راسخ بأعلى معايير الجودة والإبداع.
-              نؤمن أن الاستثمار الحقيقي هو الاستثمار في الإنسان، لذلك نسعى إلى بناء قدرات الأفراد والمؤسسات من خلال برامج نوعية تجمع بين المعرفة النظرية والتطبيق العملي، بقيادة نخبة من المدربين والخبراء المعتمدين دولياً.
+            <p className={styles.subtitle}>تتميز أكاديمية المسارالدولية للتدريب بتقديم برامج تدريبية متطورة تواكب متطلبات سوق العمل. مع التزام راسخ بأعلى معايير الجودة والإبداع, وتجسيداً لمبدأ 'الاستثمار في الإنسان', نسعى لبناء قدرات الأفراد والمؤسسات بدمج المعرفة والتطبيق العملي، تحت إشراف نخبة من الخبراء المعتمدين دولياً.
             </p>
           </div>
 
@@ -96,7 +94,7 @@ export default function AboutUsPage() {
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.438 4.438 0 002.946 2.946 4.493 4.493 0 004.306-1.758q.15-.215.27-.445m6.14-7.228a3.498 3.498 0 00-5.418-4.42m0 0a3.498 3.498 0 00-4.42 5.418" /></svg>
               </div>
               <h3 className={styles.cardTitle}>مهارات المستقبل</h3>
-              <p className={styles.cardText}>تمكين الكفاءات بمهارات المستقبل المرتبطة بالتحول الرقمي والذكاء الاصطناعي.</p>
+              <p className={styles.cardText}>تمكين الكفاءات بأحدث مهارات التحول الرقمي والذكاء الاصطناعي لضمان جاهزيتهم لمواكبة التطورات العالمية المتسارعة.</p>
             </div>
 
             <div className={styles.card}>
@@ -120,7 +118,7 @@ export default function AboutUsPage() {
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
               </div>
               <h3 className={styles.cardTitle}>تمكين الشباب</h3>
-              <p className={styles.cardText}>تمكين الشباب عبر مبادرات تنموية تُسهم في دعم التنمية.</p>
+              <p className={styles.cardText}>إعداد وتأهيل القيادات الشابة عبر مبادرات نوعية تطلق إمكاناتهم وتدعم مشاركتهم الفاعلة في التنمية المستدامة.</p>
             </div>
 
             <div className={styles.card}>
@@ -128,7 +126,7 @@ export default function AboutUsPage() {
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" /></svg>
               </div>
               <h3 className={styles.cardTitle}>برامج معتمدة</h3>
-              <p className={styles.cardText}>تقديم برامج تدريبية معتمدة ومبتكرة عالية الجودة تلبي احتياجات الأفراد والمؤسسات.</p>
+              <p className={styles.cardText}>تقديم برامج تدريبية معتمدة ومبتكرة عالية الجودة مصممة خصيصا لتلبي احتياجات الأفراد والمؤسسات.</p>
             </div>
           </div>
         </div>
@@ -139,8 +137,7 @@ export default function AboutUsPage() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>رؤيتنا و قيمنا</h2>
-            <p className={styles.aboutText} style={{ textAlign: 'center', marginTop: '1rem', maxWidth: '800px', marginInline: 'auto' }}>
-              الريادة في تمكين الأفراد والمؤسسات بمهارات المستقبل عبر حلول تدريبية متجددة. وهي قيم نعتز بها ونترجمها إلى ممارسات يومية في كل برنامج وشراكة ومتدرب.
+            <p className={styles.aboutText} style={{ textAlign: 'center', marginTop: '1rem', maxWidth: '800px', marginInline: 'auto' }}>نلتزم برسم مسار واضح نحو التميز المهني والمؤسسي، مستندين إلى رؤية طموحة وقيم راسخة تقود كل خطوة في رحلتنا لتمكين عملائنا وصناعة أثر مستدام.
             </p>
           </div>
 
@@ -164,7 +161,7 @@ export default function AboutUsPage() {
               <div className={styles.vvCardContent}>
                 <h3 className={styles.vvTitle}>رؤﻳﺘﻨـــــــــﺎ</h3>
                 <p className={styles.vvText}>
-                  اﻟﺮﻳـــــــــــــــــﺎدة ﻓـــــــــــــــﻲ ﺗﻤﻜﻴــــــــــــــﻦ اﻷﻓــــــــــــــﺮاد واﻟﻤﺆﺳﺴـــــــــﺎت ﺑﻤﻬـــــــﺎرات اﻟﻤﺴﺘﻘﺒﻞ ﻋﺒــﺮ ﺣﻠﻮل ﺗﺪريبية متجددة.
+                  الريادة في تمكين الأفراد والمؤسسات، وتزويدهم بمهارات المستقبل عبر حلول تدريبية مبتكرة ومتجددة تضمن تفوقهم في سوق العمل.
                 </p>
               </div>
             </div>
@@ -193,7 +190,7 @@ export default function AboutUsPage() {
                     اﻟﺘﻤﻴﺰ – اﻟﺘﻤﻜﻴـــﻦ – اﻻﺑﺘﻜﺎر – اﻟﺠــــﻮدة – اﻟﻤﺼﺪاﻗﻴــﺔ
                   </strong>
                   <br />
-                  وﻫﻲ ﻗﻴﻢ ﻧﻌﺘﺰ ﺑﻬﺎ وﻧﺘﺮﺟﻤﻬﺎ إﻟﻰ ﻣﻤﺎرﺳﺎت ﻳﻮﻣﻴﺔ ﻓﻲ ﻛﻞ ﺑﺮﻧﺎﻣﺞ وﺷﺮاﻛﺔ وﻣﺘﺪرب.
+                  مبادئ أصيلة نترجمها لواقع ملموس ﻓﻲ ﻛﻞ ﺑﺮﻧﺎﻣﺞ, وﺷﺮاﻛﺔ, و تجربة ﻣﺘﺪرب.
                 </p>
               </div>
             </div>
@@ -207,8 +204,7 @@ export default function AboutUsPage() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>من <span className={styles.highlightGreen}>المستفيد </span>من التدريبات</h2>
-            <p className={styles.aboutText} style={{ textAlign: 'center', marginTop: '1rem', maxWidth: '800px', marginInline: 'auto' }}>
-              تهدف الأكاديمية إلى تصميم وتنفيذ برامج تدريبية متكاملة مبنية على تحليل دقيق لاحتياجات سوق العمل، وتلبية تطلعات:
+            <p className={styles.aboutText} style={{ textAlign: 'center', marginTop: '1rem', maxWidth: '800px', marginInline: 'auto' }}>نبتكر حلولاً تدريبية متكاملة، مبنية على تحليل دقيق لمتطلبات سوق العمل، بهدف تلبية التطلعات الاستراتيجية للمؤسسات والطموحات الفردية:
             </p>
           </div>
 
@@ -219,8 +215,8 @@ export default function AboutUsPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
                 </svg>
               </div>
-              <h3 className={styles.targetTitle}>الموظفين</h3>
-              <p className={styles.targetText}>في القطاعين الحكومي والخاص ممن يسعون لتعزيز قدراتهم المهنية.</p>
+              <h3 className={styles.targetTitle}>الكوادر المهنية</h3>
+              <p className={styles.targetText}>العاملون في القطاعين العام والخاص، الساعون للارتقاء بمسارهم الوظيفي وتعزيز تنافسيتهم في بيئة العمل.</p>
             </div>
 
             <div className={styles.targetCard}>
@@ -229,8 +225,8 @@ export default function AboutUsPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
                 </svg>
               </div>
-              <h3 className={styles.targetTitle}>رواد الأعمال</h3>
-              <p className={styles.targetText}>وأصحاب المؤسسات والشركات الصغيرة والمتوسطة الباحثين عن النمو.</p>
+              <h3 className={styles.targetTitle}>رواد الأعمال وصناع القرار</h3>
+              <p className={styles.targetText}>أصحاب المشاريع والمؤسسات الطامحون لتسريع وتيرة النمو، وبناء استراتيجيات أعمال مرنة ومستدامة.</p>
             </div>
 
             <div className={styles.targetCard}>
@@ -239,17 +235,14 @@ export default function AboutUsPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
                 </svg>
               </div>
-              <h3 className={styles.targetTitle}>الشباب</h3>
-              <p className={styles.targetText}>الباحثين عن عمل والراغبين في تطوير مهاراتهم المستقبلية وتأهيلهم.</p>
+              <h3 className={styles.targetTitle}>الخريجون والباحثون عن خبرات</h3>
+              <p className={styles.targetText}>الكفاءات الواعدة والباحثون عن عمل، الراغبون في صقل مهاراتهم المستقبلية لضمان انطلاقة قوية في مسيرتهم.</p>
             </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 'var(--spacing-2xl)', textAlign: 'center', maxWidth: '900px', marginInline: 'auto' }}>
             <p className={styles.aboutText}>
-              تحرص الأكاديمية على استخدام أحدث التقنيات في جميع مراحل العملية التدريبية، بدءاً من التسجيل الإلكتروني وحتى إصدار الشهادات، مع توفير فريق دعم متكامل على مدار الساعة لخدمة المتدربين.
-            </p>
-            <p className={styles.aboutText} style={{ marginTop: 'var(--spacing-md)' }}>
-              كما تشمل جميع برامجنا اختبارات قبليّة وبعدية لقياس مدى الاستفادة، إضافة إلى تطبيقات عملية ومهام ميدانية تضمن تحقيق نتائج ملموسة، ويحصل المتدربون على مادة علمية متكاملة وموارد إضافية بعد انتهاء البرنامج لمساعدتهم على مواصلة التطور الذاتي.
+              لضمان أعلى درجات الاستفادة، ندعم رحلتك بأحدث التقنيات الرقمية وفريق دعم متواجد على مدار الساعة. تعتمد برامجنا على التقييمات القبلية والبعدية، والتطبيقات الميدانية لضمان نتائج ملموسة، مع تزويدك بمصادر علمية تضمن استمرارية تطورك حتى بعد انتهاء البرنامج.
             </p>
           </div>
         </div>
@@ -267,49 +260,59 @@ export default function AboutUsPage() {
               <div className={styles.featureIconWrapper}>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
               </div>
-              <span className={styles.featureText}>إعداد المواد التدريبية مسبقاً على يد خبراء تدريب واستشاريين معتمدين دولياً.</span>
+              <h3 className={styles.featureTitle}>محتوى بمعايير دولية</h3>
+              <span className={styles.featureText}>حقائب تدريبية مُصممة بعناية فائقة على يد نخبة من الاستشاريين والخبراء المعتمدين عالمياً لضمان أعلى جودة علمية.</span>
             </div>
 
             <div className={styles.featureItem}>
               <div className={styles.featureIconWrapper}>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
               </div>
-              <span className={styles.featureText}>تنفيذ البرامج في أرقى الفنادق، مع جولات سياحية متكاملة لبيئة مريحة.</span>
+              <h3 className={styles.featureTitle}>بيئة تعليمية محفزة و راقية</h3>
+              <span className={styles.featureText}>قاعات مجهزة في أرقى الفنادق، تتخللها جولات سياحية متكاملة تضمن لك تجربة ملهمة ومريحة.</span>
             </div>
 
-            <div className={styles.featureItem}>
-              <div className={styles.featureIconWrapper}>
-                <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" /></svg>
-              </div>
-              <span className={styles.featureText}>تصميم وتنفيذ دورات تدريبية متخصصة تتوافق مع الاحتياجات الفعلية لسوق العمل.</span>
-            </div>
+
 
             <div className={styles.featureItem}>
               <div className={styles.featureIconWrapper}>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" /></svg>
               </div>
-              <span className={styles.featureText}>توفير برامج تدريبية مخصّصة للشركات الخاصة تلبي متطلباتها التشغيلية والتنظيمية.</span>
+              <h3 className={styles.featureTitle}>حلول مؤسسية مخصصة</h3>
+              <span className={styles.featureText}>برامج تدريبية تُصمم خصيصاً لتتواءم مع الأهداف الاستراتيجية والمتطلبات التشغيلية لشركتك وفريق عملك.</span>
+            </div>
+
+
+            <div className={styles.featureItem}>
+              <div className={styles.featureIconWrapper}>
+                <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" /></svg>
+              </div>
+              <h3 className={styles.featureTitle}>مواكبة سوق العمل</h3>
+              <span className={styles.featureText}>دورات تخصصية مصممة بدقة لتسد الفجوة المهارية وتلبي الاحتياجات الفعلية والمتجددة لقطاعات الأعمال.</span>
             </div>
 
             <div className={styles.featureItem}>
               <div className={styles.featureIconWrapper}>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
               </div>
-              <span className={styles.featureText}>تنفيذ البرامج بواسطة مدربين ذوي كفاءة عالية وخبرة عملية واسعة في مجالاتهم.</span>
+              <h3 className={styles.featureTitle}>طاقم تدريبي خبير</h3>
+              <span className={styles.featureText}>تنفيذ البرامج بواسطة مدربين ذوي كفاءة عالية وخبرة عملية واسعة تنعكس إيجاباً على جودة التطبيق. </span>
             </div>
 
             <div className={styles.featureItem}>
               <div className={styles.featureIconWrapper}>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
               </div>
-              <span className={styles.featureText}>الاعتماد على أساليب تدريب حديثة قائمة على التفاعل والمشاركة لتحقيق مخرجات فعالة.</span>
+              <h3 className={styles.featureTitle}>منهجيات تفاعلية حديثة</h3>
+              <span className={styles.featureText}>أساليب تعلم مبتكرة ترتكز على التفاعل والمشاركة الفعالة لضمان تحقيق أفضل المخرجات العملية الملموسة. </span>
             </div>
 
             <div className={styles.featureItem}>
               <div className={styles.featureIconWrapper}>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
               </div>
-              <span className={styles.featureText}>إقامة شراكات استراتيجية وتوقيع اتفاقيات تعاون لتنفيذ الملتقيات والدورات الكبرى.</span>
+              <h3 className={styles.featureTitle}>شراكات استراتيجية فاعلة</h3>
+              <span className={styles.featureText}>تحالفات قوية مع كبرى الجهات لتنفيذ ملتقيات وبرامج دولية تفتح آفاقاً واسعة لتبادل المعرفة والخبرات.</span>
             </div>
           </div>
         </div>

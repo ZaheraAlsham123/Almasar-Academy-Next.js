@@ -8,10 +8,18 @@ import styles from './contact.module.css';
 function ContactForm() {
   const searchParams = useSearchParams();
   const initialTitle = searchParams.get('title') || '';
+  const initialStartDate = searchParams.get('startDate') || '';
+  const initialEndDate = searchParams.get('endDate') || '';
+  const initialCity = searchParams.get('city') || '';
+  const initialAttendance = searchParams.get('attendance') || 'in-person';
 
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [attendanceMode, setAttendanceMode] = useState<'online' | 'in-person'>('in-person');
+  const [attendanceMode, setAttendanceMode] = useState<'online' | 'in-person'>(
+    (initialAttendance === 'online' || initialAttendance === 'in-person') ? initialAttendance : 'in-person'
+  );
   const [tourismTour, setTourismTour] = useState<'with' | 'without'>('without');
+  const [flightTicket, setFlightTicket] = useState<'with' | 'without'>('without');
+  const [hotel, setHotel] = useState<'with' | 'without'>('without');
   const [participantCount, setParticipantCount] = useState('1');
 
   const handleSubmit = (e: FormEvent) => {
@@ -116,73 +124,26 @@ function ContactForm() {
                 />
               </div>
 
-              <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
-                <label className={styles.label}>طريقة الحضور <span style={{ color: 'red' }}>*</span></label>
-                <div className={styles.radioGroup}>
-                  <label className={`${styles.radioOption} ${attendanceMode === 'in-person' ? styles.active : ''}`}>
-                    <input
-                      type="radio"
-                      name="attendance"
-                      className={styles.radioInput}
-                      checked={attendanceMode === 'in-person'}
-                      onChange={() => setAttendanceMode('in-person')}
-                    />
-                    حضوري (في القاعات)
-                  </label>
-                  <label className={`${styles.radioOption} ${attendanceMode === 'online' ? styles.active : ''}`}>
-                    <input
-                      type="radio"
-                      name="attendance"
-                      className={styles.radioInput}
-                      checked={attendanceMode === 'online'}
-                      onChange={() => setAttendanceMode('online')}
-                    />
-                    أونلاين (بث مباشر)
-                  </label>
+              <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-lg)' }}>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>تاريخ البداية المقترح <span style={{ color: 'red' }}>*</span></label>
+                  <input type="date" required className={styles.input} defaultValue={initialStartDate} />
+                </div>
+                <div className={styles.formGroup}>
+                  <label className={styles.label}>تاريخ الانتهاء المقترح <span style={{ color: 'red' }}>*</span></label>
+                  <input type="date" required className={styles.input} defaultValue={initialEndDate} />
                 </div>
               </div>
-
-              {attendanceMode === 'in-person' && (
-                <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
-                  <label className={styles.label}>الخدمات السياحية (للبرامج الحضورية)</label>
-                  <div className={styles.radioGroup}>
-                    <label className={`${styles.radioOption} ${tourismTour === 'with' ? styles.active : ''}`}>
-                      <input
-                        type="radio"
-                        name="tourism"
-                        className={styles.radioInput}
-                        checked={tourismTour === 'with'}
-                        onChange={() => setTourismTour('with')}
-                      />
-                      مع جولة سياحية بالمدينة
-                    </label>
-                    <label className={`${styles.radioOption} ${tourismTour === 'without' ? styles.active : ''}`}>
-                      <input
-                        type="radio"
-                        name="tourism"
-                        className={styles.radioInput}
-                        checked={tourismTour === 'without'}
-                        onChange={() => setTourismTour('without')}
-                      />
-                      بدون جولة سياحية (تدريب فقط)
-                    </label>
-                  </div>
-                </div>
-              )}
 
               <div className={styles.formGroup}>
                 <label className={styles.label}>البلد / المدينة المفضلة</label>
                 <input
                   type="text"
                   className={styles.input}
+                  defaultValue={initialCity}
                   placeholder={attendanceMode === 'online' ? 'غير مطلوب (أونلاين)' : 'مثال: دبي، اسطنبول، لندن...'}
                   disabled={attendanceMode === 'online'}
                 />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label className={styles.label}>التاريخ المقترح للتدريب</label>
-                <input type="date" className={styles.input} />
               </div>
 
               <div className={styles.formGroup}>
@@ -214,6 +175,132 @@ function ContactForm() {
                   />
                 )}
               </div>
+
+              <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
+                <label className={styles.label}>طريقة الحضور <span style={{ color: 'red' }}>*</span></label>
+                <div className={styles.radioGroup}>
+                  <label className={`${styles.radioOption} ${attendanceMode === 'in-person' ? styles.active : ''}`}>
+                    <input
+                      type="radio"
+                      name="attendance"
+                      className={styles.radioInput}
+                      checked={attendanceMode === 'in-person'}
+                      onChange={() => setAttendanceMode('in-person')}
+                    />
+                    حضوري (في القاعات)
+                  </label>
+                  <label className={`${styles.radioOption} ${attendanceMode === 'online' ? styles.active : ''}`}>
+                    <input
+                      type="radio"
+                      name="attendance"
+                      className={styles.radioInput}
+                      checked={attendanceMode === 'online'}
+                      onChange={() => setAttendanceMode('online')}
+                    />
+                    أونلاين (بث مباشر)
+                  </label>
+                </div>
+              </div>
+
+              {attendanceMode === 'in-person' && (
+                <>
+                  <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
+                    <label className={styles.label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" style={{ width: '20px', height: '20px', color: 'var(--primary-600)' }}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                      </svg>
+                      الخدمات السياحية (للبرامج الحضورية)
+                    </label>
+                    <div className={styles.radioGroup}>
+                      <label className={`${styles.radioOption} ${tourismTour === 'with' ? styles.active : ''}`}>
+                        <input
+                          type="radio"
+                          name="tourism"
+                          className={styles.radioInput}
+                          checked={tourismTour === 'with'}
+                          onChange={() => setTourismTour('with')}
+                        />
+                        مع جولة سياحية بالمدينة
+                      </label>
+                      <label className={`${styles.radioOption} ${tourismTour === 'without' ? styles.active : ''}`}>
+                        <input
+                          type="radio"
+                          name="tourism"
+                          className={styles.radioInput}
+                          checked={tourismTour === 'without'}
+                          onChange={() => setTourismTour('without')}
+                        />
+                        بدون جولة سياحية (تدريب فقط)
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
+                    <label className={styles.label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" style={{ width: '20px', height: '20px', color: 'var(--primary-600)' }}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" />
+                      </svg>
+                      تذاكر الطيران
+                    </label>
+                    <div className={styles.radioGroup}>
+                      <label className={`${styles.radioOption} ${flightTicket === 'with' ? styles.active : ''}`}>
+                        <input
+                          type="radio"
+                          name="flightTicket"
+                          className={styles.radioInput}
+                          checked={flightTicket === 'with'}
+                          onChange={() => setFlightTicket('with')}
+                        />
+                        مع تذكرة طيران
+                      </label>
+                      <label className={`${styles.radioOption} ${flightTicket === 'without' ? styles.active : ''}`}>
+                        <input
+                          type="radio"
+                          name="flightTicket"
+                          className={styles.radioInput}
+                          checked={flightTicket === 'without'}
+                          onChange={() => setFlightTicket('without')}
+                        />
+                        بدون تذكرة طيران
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
+                    <label className={styles.label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" style={{ width: '20px', height: '20px', color: 'var(--primary-600)' }}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+                      </svg>
+                      حجز الفندق
+                    </label>
+                    <div className={styles.radioGroup}>
+                      <label className={`${styles.radioOption} ${hotel === 'with' ? styles.active : ''}`}>
+                        <input
+                          type="radio"
+                          name="hotel"
+                          className={styles.radioInput}
+                          checked={hotel === 'with'}
+                          onChange={() => setHotel('with')}
+                        />
+                        مع فندق
+                      </label>
+                      <label className={`${styles.radioOption} ${hotel === 'without' ? styles.active : ''}`}>
+                        <input
+                          type="radio"
+                          name="hotel"
+                          className={styles.radioInput}
+                          checked={hotel === 'without'}
+                          onChange={() => setHotel('without')}
+                        />
+                        بدون فندق
+                      </label>
+                    </div>
+                  </div>
+                </>
+              )}
+
+
+
 
               <div className={styles.formGroup} style={{ gridColumn: '1 / -1' }}>
                 <label className={styles.label}>تفاصيل أو متطلبات إضافية</label>

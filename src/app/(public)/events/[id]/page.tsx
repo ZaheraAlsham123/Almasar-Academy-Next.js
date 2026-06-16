@@ -140,31 +140,28 @@ export default async function EventDetailsPage({ params }: { params: Promise<{ i
             </div>
             
           </div>
+
+          {/* Sidebar */}
+          <aside className={styles.sidebar}>
+            <div className={styles.sidebarWidget}>
+              <h3 className={styles.sidebarTitle}>اقرأ عن فعاليات أخرى</h3>
+              <div className={styles.sidebarEventsList}>
+                {relatedEvents.map((relEvent) => (
+                  <Link key={relEvent.id} href={`/events/${relEvent.id}`} className={styles.sidebarEventCard}>
+                    <img src={relEvent.coverImage} alt={relEvent.title} className={styles.sidebarEventImage} />
+                    <div className={styles.sidebarEventContent}>
+                      <span className={styles.sidebarEventCategory}>{relEvent.category}</span>
+                      <h4 className={styles.sidebarEventTitle}>{relEvent.title}</h4>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* Related Events */}
-      <section className={styles.relatedSection}>
-        <div className="container">
-          <h2 className={styles.relatedTitle}>اقرأ عن فعاليات أخرى</h2>
-          <div className={styles.eventsGrid}>
-            {relatedEvents.map((relEvent) => (
-              <div key={relEvent.id} className={styles.eventCard}>
-                <div className={styles.cardCover}>
-                  <img src={relEvent.coverImage} alt={relEvent.title} className={styles.coverImage} />
-                  <div className={styles.categoryBadge}>{relEvent.category}</div>
-                </div>
-                <div className={styles.cardContent}>
-                  <h3 className={styles.eventTitle}>{relEvent.title}</h3>
-                  <Link href={`/events/${relEvent.id}`} className={`btn-secondary ${styles.detailsBtn}`}>
-                    قراءة المزيد
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 }

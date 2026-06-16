@@ -15,7 +15,7 @@ export default function Home() {
             <h1 className={styles.title}>
               استثمر في مستقبلك مع <span className={styles.highlight}>أكاديمية المسار الدولية للتدريب الاحترافي</span>
             </h1>
-            <p className={styles.subtitle}>أكاديمية دولية للتدريب الاحترافي تجمع بين التدريب العملي, بالاضافة إلى جولات سياحية في اجمل المدن وبرامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.
+            <p className={styles.subtitle}>ارتقِ بمسارك وطوّر فريقك عبر برامج تدريبية عملية وتفاعلية تتجاوز القاعات. نقدم للأفراد والمؤسسات  تجربة استثنائية تشمل جولات سياحية, حضور مؤتمرات دولية, والمشاركة في لقاءات نوعية تجمع الشركات, لتتوج رحلتك بشبكة علاقات دولية تفتح آفاق التميز.
             </p>
             <div className={styles.heroActions}>
               <Link href="/courses" className="btn-primary">
@@ -95,7 +95,7 @@ export default function Home() {
                 </svg>
               </div>
               <h3>شهادة دولية معتمدة</h3>
-              <p>تخرج بشهادة احترافية موثوقة تعزز سيرتك الذاتية وتفتح لك فرصاً وظيفية واسعة.</p>
+              <p>عزز سيرتك الذاتية وارتقِ بمسارك المهني بشهادات موثوقة تفتح لك آفاقاً واسعة في سوق العمل العالمي.</p>
             </div>
 
 
@@ -105,8 +105,8 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
                 </svg>
               </div>
-              <h3>برامج تدريبية و سياحية</h3>
-              <p>بيئة احترافية متكاملة تجمع بين التدريب العملي بالإضافة إلى جولات سياحية في اجمل المدن و البرامج الاونلاين التفاعلية</p>
+              <h3>سياحة تعليمية متكاملة</h3>
+              <p>عِش تجربة فريدة تدمج بين التدريب الاحترافي المتقدم ومتعة السفر و السياحة في أجمل الوجهات العالمية.</p>
             </div>
 
             <div className={styles.featureCard}>
@@ -116,7 +116,7 @@ export default function Home() {
                 </svg>
               </div>
               <h3>نخبة من المدربين والخبراء</h3>
-              <p>تعلم مباشرة من أفضل الخبراء والممارسين في مجالات الإدارة، التكنولوجيا، والقيادة الحديثة.</p>
+              <p>اكتسب المعرفة مباشرة من صناع القرار وأفضل الكفاءات العالمية لتطوير مهاراتك في الإدارة والقيادة.</p>
             </div>
             <div className={styles.featureCard}>
               <div className={`${styles.featureIcon} ${styles.iconOrange}`}>
@@ -126,7 +126,7 @@ export default function Home() {
               </div>
               <h3>مؤتمرات و شبكة علاقات </h3>
               <p>
-                حضور مؤتمرات و تجمعات الشركات ذات الصلة لبناء شبكة علاقات قوية و تبادل الخبرات</p>
+                وسّع دائرة تأثيرك المهني والمؤسسي عبر حضور مؤتمرات دولية والمشاركة في لقاءات تجمع الشركات,  لتبادل الخبرات وبناء شراكات استراتيجية.</p>
             </div>
 
 
@@ -339,20 +339,20 @@ export default function Home() {
           <div className={styles.whyContent}>
             <span className={styles.whySubtitle}>لماذا أكاديمية المسار الدولية للتدريب؟</span>
             <h2 className={styles.whyTitle}>من الخبرة إلى <span className={styles.highlightGreen}>التميّز المهني </span> في سوق العمل</h2>
-            <p className={styles.whyDescription}>أكاديمية دولية للتدريب الاحترافي تجمع بين التدريب الاحترافي  و جولات سياحية في أجمل المدن بالاضافة الى برامج الأونلاين التفاعلية المباشرة، لتزويدك بالمهارات التي تحتاجها للتميز في مسيرتك المهنية والمؤسسية.</p>
+            <p className={styles.whyDescription}>نتجاوز حدود التدريب التقليدي لنقدم برامج متكاملة تلبي طموح الأفراد واحتياجات المؤسسات. نصنع بيئة تعليمية تدمج التطبيق العملي، والأدوات الرقمية، والتجارب الميدانية، لنزودك بمهارات حقيقية ذات أثر مستدام.</p>
             <ul className={styles.whyList}>
               <li>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={styles.iconCheckOrange}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                تعليم تفاعلي  يجمع بين التدريبات الحضورية و جولات سياحية في أجمل المدن
-              </li>
+                تدريب تفاعلي يمزج بين التطبيق العملي، والجولات السياحية الملهمة في أرقى الوجهات العالمية.              </li>
               <li>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={styles.iconCheckOrange}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                مدربون وخبراء معتمدين بخبرة عملية احترافية
-              </li>
+                طاقم تدريبي من الخبراء المعتمدين، لنقل خبرات وتجارب حقيقية مستمدة من صميم سوق العمل.              </li>
               <li>
                 <svg fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={styles.iconCheckOrange}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                برامج اونلاين تفاعلية مباشر و الوصول إلى المواد التدريبية المسجلة
-              </li>
+                فرص استثنائية للتشبيك المؤسسي وبناء شراكات مهنية قوية تدعم نمو أعمالك ومسارك الوظيفي.            </li>
+              <li>
+                <svg fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={styles.iconCheckOrange}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                برامج أونلاين تفاعلية (Live) تلائم جدولك، مع صلاحية وصول دائم للمواد التدريبية المسجلة لضمان استمرارية التعلم.              </li>
             </ul>
           </div>
 
@@ -527,17 +527,12 @@ export default function Home() {
                 </div>
               </details>
 
-              <details className={styles.faqItem}>
-                <summary className={styles.faqQuestion}>هل أستطيع استرجاع رسوم الدورة إذا لم أتمكن من الحضور؟</summary>
-                <div className={styles.faqAnswer}>
-                  نعم، يمكنك تأجيل حضورك لدورة قادمة في حال إبلاغنا قبل موعد بدء الدورة بوقت كافٍ حسب سياسة الاسترداد والإلغاء الخاصة بنا.
-                </div>
-              </details>
+
 
               <details className={styles.faqItem}>
-                <summary className={styles.faqQuestion}>هل توجد خصومات للمجموعات والشركات؟</summary>
+                <summary className={styles.faqQuestion}>هل توجد خصومات للمجموعات ؟</summary>
                 <div className={styles.faqAnswer}>
-                  بكل تأكيد، نحن نوفر باقات مخصصة وخصومات مميزة للشركات والمؤسسات وللمجموعات لتطوير مهارات فريق العمل لديكم بأسعار تنافسية.
+                  بكل تأكيد، نحن نوفر باقات مخصصة وخصومات مميزة للمجموعات لتطوير مهارات فريق العمل لديكم بأسعار تنافسية.
                 </div>
               </details>
 

@@ -36,10 +36,10 @@ export default async function TrainingLocations({ searchParams }: { searchParams
           <div className={inPersonStyles.heroContent}>
             <span className={inPersonStyles.badge}>رحلة استثنائية من التعلم والسياحة</span>
             <h1 className={inPersonStyles.title}>
-              وجهات التدريب <span className={inPersonStyles.highlight}>السياحي</span> حول العالم
+              وجهات <span className={inPersonStyles.highlight}>السياحة التعليمية</span> حول العالم
             </h1>
             <p className={inPersonStyles.subtitle}>
-              نقدم لك تجربة تدريبية استثنائية في أجمل المدن العالمية، نجمع فيها بين الارتقاء بمسارك المهني عبر برامج متطورة، ورفاهية الإقامة الفندقية مع الجولات السياحية لأبرز المعالم. كما يمكنك تحديد وجهتك وموقعك التدريبي حسب رغبتك.
+              نقدم لك تجربة تدريبية استثنائية في أجمل المدن العالمية، نجمع فيها الارتقاء بمسارك المهني عبر برامج احترافية, ورفاهية الإقامة   االفندقية مع الجولات السياحية لأبرز المعالم. كما لديك التحكم الكامل في تخصيص وجهتك وموقع تدريبك الذي يتوافق مع أهدافك و رؤيتك الاستراتيجية .
             </p>
             <div className={inPersonStyles.heroActions} style={{ marginTop: 'var(--spacing-lg)' }}>
               <Link href="/customized-training" className="btn-primary" style={{ fontSize: '18px', padding: '14px 32px', display: 'inline-flex', alignItems: 'center', gap: '10px' }}>

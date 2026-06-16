@@ -62,6 +62,8 @@ export default function PublicHeader() {
         <nav className={styles.nav}>
           <ul className={styles.navList}>
             <li><Link href="/" className={`${styles.navLink} ${pathname === '/' ? styles.active : ''}`}>الرئيسية</Link></li>
+
+
             <li className={styles.dropdown}>
               <span className={`${styles.navLink} ${styles.dropdownTrigger} ${(pathname === '/in-person-courses' || pathname === '/online-courses') ? styles.active : ''}`}>
                 التدريبات
@@ -78,6 +80,8 @@ export default function PublicHeader() {
                 </Link>
               </div>
             </li>
+
+
             <li className={styles.dropdown}>
               <span className={`${styles.navLink} ${styles.dropdownTrigger} ${(pathname === '/training-tourism' || pathname === '/customized-training') ? styles.active : ''}`}>
                 للشركات
@@ -94,6 +98,7 @@ export default function PublicHeader() {
                 </Link>
               </div>
             </li>
+
 
             <li><Link href="/about-us" className={`${styles.navLink} ${pathname === '/about-us' ? styles.active : ''}`}>من نحن</Link></li>
             <li><Link href="/contact-us" className={`${styles.navLink} ${pathname === '/contact-us' ? styles.active : ''}`}>تواصل معنا</Link></li>

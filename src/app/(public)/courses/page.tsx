@@ -30,13 +30,12 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
       <section className={inPersonStyles.hero}>
         <div className={`container ${inPersonStyles.heroContainer}`}>
           <div className={inPersonStyles.heroContent}>
-            <span className={inPersonStyles.badge}>نخبة التدريب المهني والاحترافي</span>
+            <span className={inPersonStyles.badge}>تدريب حضوري ورقمي</span>
             <h1 className={inPersonStyles.title}>
-              خبرة متكاملة في <span className={inPersonStyles.highlight}>التدريب بجميع أنواعه</span>
+              خبرات <span className={inPersonStyles.highlight}>تدريبية متكاملة </span>  و مسارات متنوعة
             </h1>
             <p className={inPersonStyles.subtitle}>
-              نقدم أرقى البرامج التدريبية الحضورية في مختلف الوجهات العالمية، بالإضافة إلى الدورات التفاعلية المباشرة (أونلاين) باستخدام أحدث تقنيات التعليم لضمان تجربة لا تُنسى وبناء مهارات عملية تواكب سرعة تطور سوق العمل.
-            </p>
+              ندمج بين جودة التدريب الحضوري في أفضل الوجهات الدولية، ومرونة التعلم عبر برامج الأونلاين التفاعلية المباشرة. نستخدم أحدث التقنيات لنقدم لك ولشركتك تجربة استثنائية، تبني مهارات حقيقية وتصنع الفارق في مسيرتك المهنية.            </p>
           </div>
           <div className={inPersonStyles.heroVisual}>
             <div className={inPersonStyles.heroImageWrapper}>

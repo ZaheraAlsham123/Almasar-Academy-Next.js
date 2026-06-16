@@ -171,7 +171,7 @@
 .infoCard:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: var(--primary-200);
+  border-color: var(--primary-500);
 }
 
 .infoCardIcon {
@@ -242,12 +242,12 @@
 .formTextarea {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid var(--neutral-300);
+  border: 1px solid var(--neutral-200);
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 15px;
   transition: border-color 0.3s, box-shadow 0.3s;
-  background-color: var(--neutral-50);
+  background-color: var(--surface);
 }
 
 .formInput:focus,

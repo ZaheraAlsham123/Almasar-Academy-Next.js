@@ -20,12 +20,11 @@ export default async function InPersonCourses({ searchParams }: { searchParams: 
       <section className={styles.hero}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <span className={styles.badge}>تدريبات وجاهية شاملة و احترفية في أرقى الوجهات </span>
+            <span className={styles.badge}>بيئة تدريبية متكاملة بمعايير عالمية</span>
             <h1 className={styles.title}>
-              دورات تدريبية <span className={styles.highlight}>وجاهية</span> في أرقى الوجهات
+              برامج <span className={styles.highlight}>وجاهية</span> في أرقى الوجهات العالمية
             </h1>
-            <p className={styles.subtitle}>
-              اكتسب المهارات العملية وتفاعل وجهاً لوجه مع نخبة الخبراء من خلال برامج حضورية شاملة تغطي أحدث المجالات بأسلوب تفاعلي وتطبيقي.
+            <p className={styles.subtitle}>سافر نحو التميز المهني وانضم إلى برامجنا الحضورية المصممة لتجمع لك التفاعل المباشر مع نخبة الخبراء، والتدريب العملي المكثف داخل قاعات مجهزة بأحدث التقنيات في أبرز الوجهات العالمية، لتطوير مهاراتك في بيئة احترافية ترتقي بطموحاتك.
             </p>
           </div>
           <div className={styles.heroVisual}>
@@ -66,85 +65,85 @@ export default async function InPersonCourses({ searchParams }: { searchParams: 
       <div id="courses" className={`container ${styles.mainContent}`}>
         <MobileFilterWrapper>
           <aside className={styles.sidebar}>
-          <div className={styles.filterGroup}>
-            <h3>الموقع</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> اسطنبول، تركيا
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> دبي، الإمارات
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> لندن، بريطانيا
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> باريس، فرنسا
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> صلالة، عمان
-            </label>
-          </div>
+            <div className={styles.filterGroup}>
+              <h3>الموقع</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> اسطنبول، تركيا
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> دبي، الإمارات
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> لندن، بريطانيا
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> باريس، فرنسا
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> صلالة، عمان
+              </label>
+            </div>
 
-          <div className={styles.filterGroup}>
-            <h3>المجال</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الإدارة والقيادة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التكنولوجيا
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التسويق
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الموارد البشرية
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الإدارة المالية
-            </label>
-          </div>
+            <div className={styles.filterGroup}>
+              <h3>المجال</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الإدارة والقيادة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التكنولوجيا
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التسويق
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الموارد البشرية
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الإدارة المالية
+              </label>
+            </div>
 
-          <div className={styles.filterGroup}>
-            <h3>تاريخ البدء</h3>
-            <input
-              type="date"
-              className={styles.datePicker}
-            />
-          </div>
-
-          <div className={styles.filterGroup}>
-            <h3>أقصى سعر: $5000</h3>
-            <div className={styles.priceSliderContainer}>
+            <div className={styles.filterGroup}>
+              <h3>تاريخ البدء</h3>
               <input
-                type="range"
-                min="500"
-                max="5000"
-                step="100"
-                defaultValue={5000}
-                className={styles.priceSlider}
+                type="date"
+                className={styles.datePicker}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--neutral-500)' }}>
-                <span>$500</span>
-                <span>$5000</span>
+            </div>
+
+            <div className={styles.filterGroup}>
+              <h3>أقصى سعر: $5000</h3>
+              <div className={styles.priceSliderContainer}>
+                <input
+                  type="range"
+                  min="500"
+                  max="5000"
+                  step="100"
+                  defaultValue={5000}
+                  className={styles.priceSlider}
+                />
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--neutral-500)' }}>
+                  <span>$500</span>
+                  <span>$5000</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className={styles.filterGroup}>
-            <h3>مدة البرنامج</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أقل من 5 أيام
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> 5 - 7 أيام
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أكثر من 7 أيام
-            </label>
-          </div>
+            <div className={styles.filterGroup}>
+              <h3>مدة البرنامج</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أقل من 5 أيام
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> 5 - 7 أيام
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أكثر من 7 أيام
+              </label>
+            </div>
 
-          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
-        </aside>
+            <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
+          </aside>
         </MobileFilterWrapper>
 
         <div>

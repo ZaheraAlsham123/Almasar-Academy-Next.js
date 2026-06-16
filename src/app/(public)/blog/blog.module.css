@@ -218,7 +218,7 @@
 .courseCard {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--neutral-200);
+  border: 1px solid var(--neutral-100);
   overflow: hidden;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
   box-shadow: var(--shadow-sm);

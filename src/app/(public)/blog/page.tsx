@@ -26,8 +26,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
               أحدث <span className={styles.highlight}>المقالات</span> والرؤى
             </h1>
             <p className={styles.subtitle}>
-              اكتشف أحدث المقالات التعليمية والتخصصية، وتعرف على توجهات سوق العمل والمهارات المطلوبة لتعزيز مسارك المهني.
-            </p>
+              اكتشف أحدث التوجهات العالمية في سوق العمل. نقدم مقالات تخصصية ورؤى ملهمة تُبقيك في طليعة التطور، وتزودك بالمهارات اللازمة لقيادة مسيرتك المهنية وتنمية أعمالك بنجاح.            </p>
           </div>
 
           <div className={styles.heroVisual}>
@@ -50,40 +49,40 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       <div className={`container ${styles.mainContent}`}>
         {/* Sidebar Filters */}
         <MobileFilterWrapper>
-        <aside className={styles.sidebar}>
-          <div className={styles.filterGroup}>
-            <h3>التصنيفات</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> سوق العمل
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> القيادة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التقنية
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> تعليم
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التسويق الشخصي
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> إدارة المشاريع
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> مهارات ناعمة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الموارد البشرية
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> ريادة الأعمال
-            </label>
-          </div>
+          <aside className={styles.sidebar}>
+            <div className={styles.filterGroup}>
+              <h3>التصنيفات</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> سوق العمل
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> القيادة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التقنية
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> تعليم
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التسويق الشخصي
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> إدارة المشاريع
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> مهارات ناعمة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الموارد البشرية
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> ريادة الأعمال
+              </label>
+            </div>
 
-          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق</button>
-        </aside>
+            <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق</button>
+          </aside>
         </MobileFilterWrapper>
 
         {/* Blog Grid */}

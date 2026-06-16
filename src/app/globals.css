@@ -29,8 +29,14 @@
   --accent-700: #9E7C2D;
 
   /* Neutrals & Semantic */
-  --neutral-300: #D1D5DB;
+  --neutral-50: #f6f6f8;
+  --neutral-100: #e5e6e8;
+  --neutral-200: #c1c4ca;
+  --neutral-300: #a3a8b1;
+  --neutral-400: #878d98;
   --neutral-500: #6B7280;
+  --neutral-600: #4e535d;
+
   --surface: #FFFFFF;
   --error: #EF4444;
   --success: #10B981;

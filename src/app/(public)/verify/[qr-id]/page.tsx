@@ -23,7 +23,7 @@ export default async function VerifyCertificate({ params }: { params: Promise<{ 
                      <div className={styles.verificationDetails}>
                         <h2>تم إكمالها بواسطة سالم عبد الله الرحبي</h2>
                         <p className={styles.date}>20 مايو 2026</p>
-                        <p className={styles.duration}>15 ساعة (تقريباً)</p>
+                        <p className={styles.duration}>15 ساعة </p>
                         <p className={styles.verifyText}>
                            حساب سالم عبد الله الرحبي موثق. تقر أكاديمية المسار الدولية إكماله بنجاح لدورة <strong>تحليل البيانات المتقدم باستخدام Power BI</strong>.
                         </p>
@@ -39,7 +39,7 @@ export default async function VerifyCertificate({ params }: { params: Promise<{ 
                         <p>أكاديمية المسار الدولية</p>
                      </div>
                      <div className={styles.enrollBtn}>
-                        <button className="btn-primary">التسجيل في الدورة</button>
+                        <button className="btn-primary">التسجيل في التدريب</button>
                      </div>
                   </div>
 
@@ -84,10 +84,13 @@ export default async function VerifyCertificate({ params }: { params: Promise<{ 
                               </div>
                            </div>
                            <div className={styles.certVerifyLink}>
-                              <p>التحقق من صحة الشهادة:</p>
-                              <a href={`http://localhost:3000/verify/${qrId}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
-                                 mita.edu.om/verify/{qrId}
-                              </a>
+                              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=http://mita.edu.om/verify/${qrId}`} alt="QR Code" width={80} height={80} className={styles.qrCode} />
+                              <div>
+                                 <p>التحقق من صحة الشهادة:</p>
+                                 <a href={`http://localhost:3000/verify/${qrId}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                                    mita.edu.om/verify/{qrId}
+                                 </a>
+                              </div>
                            </div>
                         </div>
                      </div>

@@ -29,8 +29,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
               فعاليات وإنجازات <span className={styles.highlight}>الأكاديمية</span>
             </h1>
             <p className={styles.subtitle}>
-              تابع أحدث أخبارنا، فعالياتنا القادمة، وإنجازاتنا المستمرة. نحن في أكاديمية المسار نحرص دائماً على تقديم أفضل التجارب والبرامج التي تصنع الفارق في مسيرتك المهنية.
-            </p>
+              واكب أحدث أخبارنا وفعالياتنا المتجددة. نشاركك هنا أبرز محطات نجاحنا وبرامجنا المصممة لتصنع أثراً ملموساً في مسارك المهني والمؤسسي.            </p>
           </div>
 
           <div className={styles.heroVisual}>
@@ -53,38 +52,38 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
       <div className={`container ${styles.mainContent}`}>
         {/* Sidebar Filters */}
         <MobileFilterWrapper>
-        <aside className={styles.sidebar}>
-          <div className={styles.filterGroup}>
-            <h3>التصنيفات</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أخبار الأكاديمية
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> مؤتمرات
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> ورش عمل
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> فعاليات قادمة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> إنجازات وشراكات
-            </label>
-          </div>
+          <aside className={styles.sidebar}>
+            <div className={styles.filterGroup}>
+              <h3>التصنيفات</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أخبار الأكاديمية
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> مؤتمرات
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> ورش عمل
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> فعاليات قادمة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> إنجازات وشراكات
+              </label>
+            </div>
 
-          <div className={styles.filterGroup}>
-            <h3>حالة الفعالية</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> قريباً
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> مكتمل
-            </label>
-          </div>
+            <div className={styles.filterGroup}>
+              <h3>حالة الفعالية</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> قريباً
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> مكتمل
+              </label>
+            </div>
 
-          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفرز</button>
-        </aside>
+            <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفرز</button>
+          </aside>
         </MobileFilterWrapper>
 
         {/* Events Grid */}

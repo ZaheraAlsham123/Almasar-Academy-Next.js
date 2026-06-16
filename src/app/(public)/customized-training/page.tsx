@@ -64,8 +64,7 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
             <span className={styles.badge}>تخصيص التدريب حسب رغبتكم</span>
             <h1 className={styles.title}>
               برامج تدريبية <span className={styles.highlight}>مخصصة</span> بالكامل لاحتياجات شركتك          </h1>
-            <p className={styles.subtitle}>
-              اختر الوجهة، حدد التاريخ، وسنقوم بتصميم تجربة تدريبية وسياحية متكاملة لك و لفريقك مع نخبة من الخبراء العالميين.
+            <p className={styles.subtitle}>ارتقِ بأداء فريقك عبر حلول تدريبية مخصصة لأهدافك الاستراتيجية. بمرونة تامة في تحديد الوجهة والتاريخ، نصنع لك تجربة متكاملة تمزج بين إشراف الخبراء العالميين والخدمات اللوجستية الفاخرة.
             </p>
           </div>
           <div className={styles.heroVisual}>
@@ -107,41 +106,41 @@ export default async function CustomizedTraining({ searchParams }: { searchParam
       <div id="courses" className={`container ${styles.mainContent}`}>
         {/* Sidebar Filters */}
         <MobileFilterWrapper>
-        <aside className={styles.sidebar}>
-          <div className={styles.filterGroup}>
-            <h3>المجال</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الإدارة والقيادة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التسويق والمبيعات
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الموارد البشرية
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> المالية والمحاسبة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> تقنية المعلومات
-            </label>
-          </div>
+          <aside className={styles.sidebar}>
+            <div className={styles.filterGroup}>
+              <h3>المجال</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الإدارة والقيادة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التسويق والمبيعات
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الموارد البشرية
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> المالية والمحاسبة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> تقنية المعلومات
+              </label>
+            </div>
 
-          <div className={styles.filterGroup}>
-            <h3>مدة البرنامج</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أقل من 5 أيام
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> 5 - 7 أيام
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أكثر من 7 أيام
-            </label>
-          </div>
+            <div className={styles.filterGroup}>
+              <h3>مدة البرنامج</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أقل من 5 أيام
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> 5 - 7 أيام
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أكثر من 7 أيام
+              </label>
+            </div>
 
-          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
-        </aside>
+            <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
+          </aside>
         </MobileFilterWrapper>
 
         {/* Courses Grid */}

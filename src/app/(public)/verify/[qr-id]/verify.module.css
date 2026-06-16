@@ -1,7 +1,7 @@
 .container {
   background-color: var(--background);
   min-height: calc(100vh - 80px);
-  padding: var(--spacing-2xl) 0;
+  padding: var(--spacing-3xl) 0;
 }
 
 .verifyWrapper {
@@ -20,12 +20,14 @@
 .contentGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--spacing-3xl); /* Increased gap slightly for better breathing room */
+  gap: var(--spacing-3xl);
+  /* Increased gap slightly for better breathing room */
 }
 
 @media (min-width: 992px) {
   .contentGrid {
-    grid-template-columns: 1fr 2fr; /* Info takes 1 part, Certificate takes 2 parts */
+    grid-template-columns: 1fr 2fr;
+    /* Info takes 1 part, Certificate takes 2 parts */
   }
 }
 
@@ -176,7 +178,7 @@
   flex-direction: column;
   min-height: 500px;
   position: relative;
-  background-image: linear-gradient(to bottom right, rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10H0z" fill="%23f0f0f0" fill-opacity="0.5"/></svg>');
+  background-image: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10H0z" fill="%23f0f0f0" fill-opacity="0.5"/></svg>');
 }
 
 .certHeader {
@@ -208,7 +210,8 @@
   padding: var(--spacing-sm) var(--spacing-md);
   position: absolute;
   top: 0;
-  left: 40px; /* Coursera's ribbon is on the right, but since this is RTL, left is visually correct. Let's make it look like a ribbon */
+  left: 40px;
+  /* Coursera's ribbon is on the right, but since this is RTL, left is visually correct. Let's make it look like a ribbon */
   height: 120px;
   display: flex;
   align-items: flex-end;
@@ -216,7 +219,7 @@
   writing-mode: vertical-rl;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
 .certBody {
@@ -283,8 +286,20 @@
 }
 
 .certVerifyLink {
-  text-align: left; /* LTR inside RTL */
+  text-align: left;
+  /* LTR inside RTL */
   direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.qrCode {
+  border: 1px solid var(--neutral-200);
+  padding: 4px;
+  background-color: #fff;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 .certVerifyLink p {

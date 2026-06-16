@@ -19,12 +19,12 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
       <section className={styles.hero}>
         <div className={`container ${styles.heroContainer}`}>
           <div className={styles.heroContent}>
-            <span className={styles.badge}>تدريب تفاعلي مباشر من أي مكان</span>
+            <span className={styles.badge}>تدريب تفاعلي بلا حدود جغرافية</span>
             <h1 className={styles.title}>
               دورات تدريبية <span className={styles.highlight}>أونلاين تفاعلية</span>  مباشرة
             </h1>
             <p className={styles.subtitle}>
-              تفاعل مباشرة مع نخبة الخبراء وطور مهاراتك من خلال برامج تدريبية احترافية عبر الإنترنت، بتغطية شاملة لأحدث المجالات بأسلوب تفاعلي وتطبيقي.
+              تجاوز حدود المكان وتفاعل مباشرة مع نخبة الخبراء. نقدم لك تجربة تدريب رقمية حية تحاكي التدريب الحضوري، مصممة لتطوير مهاراتك في أحدث التخصصات عبر  تطبيقات عملية ومناقشات تفاعلية، كل ذلك بمرونة تامة ومن أي مكان في العالم.
             </p>
           </div>
           <div className={styles.heroVisual}>
@@ -51,10 +51,10 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
               <svg className={styles.searchIcon} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
-              <input 
-                type="text" 
-                className={styles.searchInput} 
-                placeholder="ابحث عن دورتك التدريبية (مثال: الإدارة، التسويق...)" 
+              <input
+                type="text"
+                className={styles.searchInput}
+                placeholder="ابحث عن دورتك التدريبية (مثال: الإدارة، التسويق...)"
               />
               <button className={styles.searchButton}>بحث</button>
             </div>
@@ -64,67 +64,67 @@ export default async function OnlineCourses({ searchParams }: { searchParams: Pr
 
       <div id="courses" className={`container ${styles.mainContent}`}>
         <MobileFilterWrapper>
-        <aside className={styles.sidebar}>
-          <div className={styles.filterGroup}>
-            <h3>المجال</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الإدارة والقيادة
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التكنولوجيا
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> التسويق
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الموارد البشرية
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> الإدارة المالية
-            </label>
-          </div>
+          <aside className={styles.sidebar}>
+            <div className={styles.filterGroup}>
+              <h3>المجال</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الإدارة والقيادة
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التكنولوجيا
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> التسويق
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الموارد البشرية
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> الإدارة المالية
+              </label>
+            </div>
 
-          <div className={styles.filterGroup}>
-            <h3>تاريخ البدء</h3>
-            <input
-              type="date"
-              className={styles.datePicker}
-            />
-          </div>
-
-          <div className={styles.filterGroup}>
-            <h3>أقصى سعر: $5000</h3>
-            <div className={styles.priceSliderContainer}>
+            <div className={styles.filterGroup}>
+              <h3>تاريخ البدء</h3>
               <input
-                type="range"
-                min="500"
-                max="5000"
-                step="100"
-                defaultValue={5000}
-                className={styles.priceSlider}
+                type="date"
+                className={styles.datePicker}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--neutral-500)' }}>
-                <span>$500</span>
-                <span>$5000</span>
+            </div>
+
+            <div className={styles.filterGroup}>
+              <h3>أقصى سعر: $5000</h3>
+              <div className={styles.priceSliderContainer}>
+                <input
+                  type="range"
+                  min="500"
+                  max="5000"
+                  step="100"
+                  defaultValue={5000}
+                  className={styles.priceSlider}
+                />
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--neutral-500)' }}>
+                  <span>$500</span>
+                  <span>$5000</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className={styles.filterGroup}>
-            <h3>مدة البرنامج</h3>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أقل من 5 أيام
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> 5 - 7 أيام
-            </label>
-            <label className={styles.filterLabel}>
-              <input type="checkbox" /> أكثر من 7 أيام
-            </label>
-          </div>
+            <div className={styles.filterGroup}>
+              <h3>مدة البرنامج</h3>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أقل من 5 أيام
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> 5 - 7 أيام
+              </label>
+              <label className={styles.filterLabel}>
+                <input type="checkbox" /> أكثر من 7 أيام
+              </label>
+            </div>
 
-          <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
-        </aside>
+            <button className="btn-primary" style={{ width: '100%', padding: '10px', marginTop: '10px' }}>تطبيق الفلاتر</button>
+          </aside>
         </MobileFilterWrapper>
 
         <div>
